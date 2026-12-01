@@ -3769,14 +3769,15 @@ const CY = '#1F9BB0', RZ = '#E924D5', PS = '#5E0696';
 const LADDER = '#B07A00';
 const aLadder = (x, yOnder, yBoven, extra) => { let r = ''; for (let y = yOnder - 12; y > yBoven + 4; y -= 15) r += `<line x1="${x - 9}" y1="${y}" x2="${x + 9}" y2="${y}" stroke="${LADDER}" stroke-width="3"/>`;
   return `<g ${extra || ''}><line x1="${x - 9}" y1="${yOnder}" x2="${x - 9}" y2="${yBoven}" stroke="${LADDER}" stroke-width="4" stroke-linecap="round"/><line x1="${x + 9}" y1="${yOnder}" x2="${x + 9}" y2="${yBoven}" stroke="${LADDER}" stroke-width="4" stroke-linecap="round"/>${r}</g>`; };
-const aMan = (x, yVoet, extra) => `<g ${extra || ''} stroke="${PS}" stroke-width="3.5" stroke-linecap="round" fill="none"><circle cx="${x}" cy="${yVoet - 38}" r="7" fill="#FFD9B8"/><line x1="${x}" y1="${yVoet - 31}" x2="${x}" y2="${yVoet - 14}"/><line x1="${x}" y1="${yVoet - 14}" x2="${x - 7}" y2="${yVoet}"/><line x1="${x}" y1="${yVoet - 14}" x2="${x + 7}" y2="${yVoet}"/><line x1="${x}" y1="${yVoet - 26}" x2="${x + 11}" y2="${yVoet - 32}"/><line x1="${x}" y1="${yVoet - 26}" x2="${x - 10}" y2="${yVoet - 20}"/><rect x="${x + 9}" y="${yVoet - 40}" width="10" height="5" fill="${CY}" stroke="none"/></g>`;
+const aMan = (x, yVoet, extra, pose) => { const src = typeof PP_PLAATJES !== 'undefined' ? (PP_PLAATJES[pose || 'blij'] || '') : '';
+  return `<g ${extra || ''}>${src ? `<image href="${src}" x="${x - 30}" y="${yVoet - 58}" width="60" height="60" preserveAspectRatio="xMidYMax meet"/>` : ''}<rect x="${x + 18}" y="${yVoet - 22}" width="12" height="12" rx="2" fill="${CY}"/><line x1="${x + 18}" y1="${yVoet - 22}" x2="${x + 24}" y2="${yVoet - 30}" stroke="${CY}" stroke-width="2"/><line x1="${x + 30}" y1="${yVoet - 22}" x2="${x + 24}" y2="${yVoet - 30}" stroke="${CY}" stroke-width="2"/></g>`; };
 const aRaam = (x, y, kl) => `<g><rect x="${x - 15}" y="${y - 13}" width="30" height="26" rx="3" fill="${kl === 'grijs' ? '#eee' : '#DDFBFF'}" stroke="${kl === 'grijs' ? '#bbb' : CY}" stroke-width="3"/><line x1="${x}" y1="${y - 13}" x2="${x}" y2="${y + 13}" stroke="${kl === 'grijs' ? '#bbb' : CY}" stroke-width="2"/><line x1="${x - 15}" y1="${y}" x2="${x + 15}" y2="${y}" stroke="${kl === 'grijs' ? '#bbb' : CY}" stroke-width="2"/></g>`;
 
 
 /* § 4.1: assenstelsel en coördinaten */
 function stappenCoord(){ return [
-  {pose: 'vraag',   zinnen: ['Dit is een assenstelsel.', 'De liggende lijn is de horizontale as. Dat is de grond.', 'De staande lijn is de verticale as.', 'Een glazenwasser moet raam P lappen.']},
-  {pose: 'denken',  zinnen: ['De glazenwasser begint bij 0.', 'Hij heeft een ladder bij zich.']},
+  {pose: 'vraag',   zinnen: ['Dit is een assenstelsel.', 'De liggende lijn is de horizontale as. Dat is de grond.', 'De staande lijn is de verticale as.', 'Pi Pluis is vandaag glazenwasser. Hij moet raam P lappen.']},
+  {pose: 'denken',  zinnen: ['Pi Pluis begint bij 0.', 'Hij heeft een ladder en een emmer bij zich.']},
   {pose: 'blij',    zinnen: ['Eerst loopt hij over de grond naar rechts.', 'Hij telt 4 hokjes.', 'Onder het goede raam zet hij zijn ladder neer.']},
   {pose: 'denken',  zinnen: ['Nu pas klimt hij omhoog.', 'Hij klimt 3 hokjes. Daar is raam P.', 'De coördinaten van P zijn (4, 3).', 'Zet coördinaten altijd tussen haakjes.', 'Zonder haakjes is 4,3 gewoon een kommagetal.']},
   {pose: 'juichen', zinnen: ['Onthoud: eerst opzij, dan omhoog.', 'Het eerste getal: zo ver loop je over de grond.', 'Het tweede getal: zo hoog klim je.', 'Klimt hij eerst omhoog? Dan staat zijn ladder nergens tegen en valt hij om.', 'Schrijf de getallen tussen haakjes: (4, 3).']}]; }
@@ -3785,21 +3786,21 @@ function veldCoord(){ return `<div class="an" id="an"><div class="an-som">Welk r
    <g class="t1 w2">${aMan(X(0) + 12, Y(0) - 3)}</g>
    <g class="t2">${aPijl(X(0), Y(0), X(4), Y(0), RZ)}${aTekst(X(1.3), Y(0) + 42, '4 opzij', RZ)}${aLadder(X(4), Y(0), Y(3.4))}</g>
    <g class="t2 w3">${aMan(X(4) - 26, Y(0) - 3)}</g>
-   <g class="t3">${aPijl(X(4) + 26, Y(0) - 4, X(4) + 26, Y(3) + 12, PS)}${aTekst(X(4) + 36, Y(1.5), '3 omhoog', PS)}${aMan(X(4), Y(2.5))}${aTekst(X(4) + 30, Y(3) + 26, '(4, 3)', RZ)}</g>
-   <g class="t4">${aLadder(X(1), Y(0), Y(3), `transform="rotate(28 ${X(1)} ${Y(0)})" opacity=".55"`)}${aTekst(X(0) + 10, Y(4.6), 'eerst omhoog? Hij valt!', '#C0392B')}</g>`)}</div>`; }
+   <g class="t3">${aPijl(X(4) + 26, Y(0) - 4, X(4) + 26, Y(3) + 12, PS)}${aTekst(X(4) + 36, Y(1.5), '3 omhoog', PS)}${aMan(X(4), Y(2.4), '', 'juichen')}${aTekst(X(4) + 30, Y(3) + 26, '(4, 3)', RZ)}</g>
+   <g class="t4">${aLadder(X(1), Y(0), Y(3), `transform="rotate(28 ${X(1)} ${Y(0)})" opacity=".55"`)}${aMan(X(2.3), Y(0) - 2, `opacity=".8"`, 'verward')}${aTekst(X(0) + 10, Y(4.6), 'eerst omhoog? Dan val je!', '#C0392B')}</g>`)}</div>`; }
 
 /* § 4.2: de oorsprong en punten tekenen */
 function stappenOorsprong(){ return [
   {pose: 'vraag',   zinnen: ['De assen snijden elkaar in één punt.', 'Dat punt heet de oorsprong.', 'Je schrijft er de letter O bij.', 'De coördinaten van O zijn (0, 0).']},
   {pose: 'denken',  zinnen: ['Punt P ligt op de verticale as.', 'Je gaat 0 hokjes opzij en 2 omhoog.', 'Dus P(0, 2).']},
   {pose: 'blij',    zinnen: ['Punt Q ligt op de horizontale as.', 'Je gaat 5 hokjes opzij en 0 omhoog.', 'Dus Q(5, 0).']},
-  {pose: 'denken',  zinnen: ['Nu teken je punt A(3, 4).', 'Denk aan de glazenwasser.', 'Begin bij O. Loop 3 hokjes naar rechts en zet daar de ladder.', 'Klim dan 4 hokjes omhoog. Zet daar een stip en de letter A.']},
+  {pose: 'denken',  zinnen: ['Nu teken je punt A(3, 4).', 'Denk aan glazenwasser Pi Pluis.', 'Begin bij O. Loop 3 hokjes naar rechts en zet daar de ladder.', 'Klim dan 4 hokjes omhoog. Zet daar een stip en de letter A.']},
   {pose: 'juichen', zinnen: ['Onthoud: op de verticale as is het eerste getal 0.', 'Op de horizontale as is het tweede getal 0.', 'Tekenen: begin bij O.', 'Eerst de ladder neerzetten: naar rechts. Dan pas klimmen: omhoog.']}]; }
 function veldOorsprong(){ return `<div class="an" id="an"><div class="an-som">De oorsprong O(0, 0)</div>${anSvg({x: [0, 6], y: [0, 5], xs: 1, ys: 1, lx: '', ly: '', oorsprong: 'O'}, {}, (X, Y) =>
   `${aRing(X(0), Y(0), RZ)}
    <g class="t1">${aStip(X(0), Y(2), CY)}${aTekst(X(0) + 14, Y(2) - 8, 'P(0, 2)', CY)}</g>
    <g class="t2">${aStip(X(5), Y(0), CY)}${aTekst(X(5) - 30, Y(0) - 16, 'Q(5, 0)', CY)}</g>
-   <g class="t3">${aPijl(X(0), Y(0), X(3), Y(0), RZ)}${aLadder(X(3), Y(0), Y(4.3))}${aMan(X(3), Y(3.4))}${aStip(X(3), Y(4), PS)}${aTekst(X(3) + 12, Y(4) - 8, 'A(3, 4)', PS)}</g>`)}</div>`; }
+   <g class="t3">${aPijl(X(0), Y(0), X(3), Y(0), RZ)}${aLadder(X(3), Y(0), Y(4.3))}${aMan(X(3), Y(3.3), '', 'juichen')}${aStip(X(3), Y(4), PS)}${aTekst(X(3) + 12, Y(4) - 8, 'A(3, 4)', PS)}</g>`)}</div>`; }
 
 /* § 4.3: een grafiek aflezen */
 const AF_K = [[0, 8], [2, 10], [4, 13], [6, 17], [8, 20], [10, 22], [12, 26]];
