@@ -257,6 +257,88 @@ svg.graf .kobj{cursor:pointer}
 .twee-graf{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .twee-graf figure{margin:0;text-align:center}.twee-graf figcaption{font-weight:800;color:var(--roze)}
 @media (max-width:860px){.twee-graf{grid-template-columns:1fr}}
+
+/* compact op een laptop- of pc-scherm: alles past bij 100% zoom */
+@media (min-width:861px){
+html body header{padding:6px 16px;gap:10px;flex-wrap:nowrap;border-bottom-width:4px}
+html body header h1{font-size:16px;white-space:nowrap}
+html body .tabs{flex-wrap:wrap;gap:4px;min-width:0}
+html body .tab{padding:5px 10px;font-size:13px;white-space:nowrap}
+html body .kop-rechts{flex-wrap:nowrap;gap:6px;font-size:13px;white-space:nowrap;margin-left:auto}
+html body .kop-rechts .knop-klein{padding:5px 10px;font-size:13px;white-space:nowrap}
+html body .strook{padding:5px 16px}
+html body .stip{height:28px}
+html body .links,html body .rechts{padding:12px 16px 12px 20px}
+html body .links{gap:8px}
+html body .label-domein{margin:0 4px 4px 0;padding:2px 9px;font-size:11.5px}
+html body .opdr-nr{margin:2px 0 4px}
+html body .opdr-nr b{font-size:26px}
+html body .lees-balk{margin:2px 0 6px}
+html body .lees{padding:4px 12px;font-size:14px}
+html body .tempo{padding:4px 10px}
+html body .witregel{height:6px}
+html body .blok{margin-bottom:8px}
+html body .pp-deel{margin:5px 0 0;padding-top:5px}
+html body .pp-deel .pp-letter{width:26px;height:26px}
+html body .stappen{gap:5px;margin:5px 0}
+html body .antw-rij{margin:5px 0}
+html body input.inv{padding:6px 10px}
+html body .stap select{padding:5px 8px}
+html body .knoppen{margin-top:8px}
+html body .knop{padding:8px 18px}
+html body .optie{padding-top:7px;padding-bottom:7px}
+html body .feedback{margin-top:8px}
+html body #main .links svg.graf{flex:1 1 0;min-height:120px;max-height:none;width:100%;height:auto}
+html body #main .links .twee-graf svg.graf{min-height:0}
+html body .an{gap:8px;padding:4px 0;flex:1 1 0;min-height:0;width:min(560px,100%)}
+html body #main .an > svg.graf{flex:1 1 0;min-height:0;width:100%;height:auto}
+html body .an-som{font-size:15pt}
+html body #main .links .graf-uitleg:empty{display:none}
+}
+@media (min-width:861px) and (max-width:1700px){html body .kop-rechts .naam,html body #wolk,html body .rm-tekst{display:none}
+html body header h1{font-size:15px}
+html body .tab{padding:4px 7px;font-size:12px}
+html body header{gap:8px;padding-left:10px;padding-right:10px}
+html body .tabs{gap:3px}
+html body .opdr-nr{display:inline-flex;vertical-align:middle;margin:2px 14px 4px 0}
+html body .lees-balk{display:inline-flex;vertical-align:middle;margin:2px 0 4px}
+html body footer{padding-top:6px;padding-bottom:6px}
+html body #main .graf-stapel{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center}
+html body .as-wrap{width:min(100%,640px,calc((100vh - 200px) * 560 / 440));width:min(100%,640px,calc((100dvh - 200px) * 560 / 440))}
+html body .graf-stapel .as-wrap{width:min(100%,640px,calc((100vh - 300px) * 560 / 440));width:min(100%,640px,calc((100dvh - 300px) * 560 / 440))}
+html body #main .as-wrap svg.graf{flex:none;min-height:0;height:100%}
+html body .stap.formulestap input.inv{width:72px}
+html body .twee-graf.drie{grid-template-columns:repeat(3,1fr)!important}
+}
+
+@media (min-width:861px) and (max-height:700px){
+html body{line-height:1.35}
+html body .links,html body .rechts{padding-top:8px;padding-bottom:8px}
+html body .stappen{gap:3px;margin:3px 0}
+html body input.inv{padding:4px 8px}
+html body .stap select{padding:3px 6px}
+html body .pp-deel{margin:3px 0 0;padding-top:4px}
+html body .pp-deel .pp-letter{width:22px;height:22px}
+html body .opdr-nr b{font-size:22px}
+html body .lees{padding:3px 10px}
+html body .knop{padding:6px 16px}
+html body .label-domein{margin-bottom:2px}
+html body .blok{margin-bottom:4px}
+html body .witregel{height:3px}
+html body #main .links .bron table.wt th,html body #main .links .bron table.wt td{padding-top:2px;padding-bottom:2px}
+html body #main .links .bron-kop{font-size:11px}
+html body #main .links .graf-uitleg{font-size:12px;line-height:1.3}
+}
+@media (min-width:861px) and (max-height:660px){
+html body{line-height:1.3}
+html body input.inv{padding:3px 6px}
+html body .stap select{padding:2px 5px}
+html body .lees{padding:2px 8px;font-size:13px}
+html body .pp-deel{padding-top:3px}
+html body .stappen{gap:2px}
+}
+/* glazenwasser: oude stappen verdwijnen */
+.an.s2 .w2,.an.s3 .w3,.an.s4 .w4{opacity:0!important}
 @media (max-width:520px){.an table.vt th{white-space:normal;max-width:84px;font-size:10pt}.an table.vt td{min-width:0;padding:4px 5px}.kop-rechts{flex-wrap:wrap;gap:6px;margin-left:0}.kop-rechts .knop-klein{padding:5px 10px;font-size:13px}}
 </style>
 </head>
@@ -494,6 +576,11 @@ function maakGrafiek(cfg, opties = {}){
   if (cfg.ly) el('text', {x: X(ay) + 10, y: Y(y1) - 4, 'font-size': 14, 'font-style': 'italic', 'font-weight': 600, fill: '#5E0696', 'font-family': 'Montserrat'}, cfg.ly + ' ↑');
   // figuren en eilanden
   (opties.vormen || []).forEach(V => el('path', {d: (V.glad ? gladPad : rechtPad)(V.pts, X, Y, V.dicht !== false), fill: V.vul || 'none', stroke: V.kleur || '#5E0696', 'stroke-width': V.breed || 3, 'stroke-linejoin': 'round', 'data-vast': 1}));
+  // roosterlijnen ook over een gekleurd eiland of figuur heen
+  if ((opties.vormen || []).some(V => V.vul)){
+    for (let v = x0 + gx; v <= x1 + 1e-9; v += gx) el('line', {x1: X(v), x2: X(v), y1: Y(y0), y2: Y(y1), stroke: '#5E0696', 'stroke-opacity': .16, 'stroke-width': 1, 'pointer-events': 'none'});
+    for (let v = y0 + gs; v <= y1 + 1e-9; v += gs) el('line', {x1: X(x0), x2: X(x1), y1: Y(v), y2: Y(v), stroke: '#5E0696', 'stroke-opacity': .16, 'stroke-width': 1, 'pointer-events': 'none'});
+  }
   (opties.cirkels || []).forEach(([cx, cy, r, kl]) => el('ellipse', {cx: X(cx), cy: Y(cy), rx: Math.abs(X(cx + r) - X(cx)), ry: Math.abs(Y(cy + r) - Y(cy)), fill: 'none', stroke: kl || '#E924D5', 'stroke-width': 3, 'data-vast': 1}));
   // vaste lijnen
   (opties.lijnen || []).forEach(L => {
@@ -805,7 +892,7 @@ const SECTIES = [
            {letter: 'c', bij: 4, vraag: ['Van welke twee punten is de tweede coördinaat gelijk?']}],
    velden: [{tpl: 'P({}, {})', ans: [4, 1]}, {tpl: 'Q({}, {})', ans: [4, 3]}, {tpl: 'R({}, {})', ans: [6, 3]}, {tpl: 'S({}, {})', ans: [2, 5]},
             {lab: 'Antwoord:', soort: 'keuze', opties: KEUZE.concat(['P en Q', 'Q en R', 'R en S', 'P en S']), ans: 2}],
-   hint: ['Het eerste getal lees je af op de horizontale as.', 'Het tweede getal lees je af op de verticale as.', 'Bij c: kijk alleen naar het tweede getal van elk punt.'],
+   hint: ['Het eerste getal lees je af op de horizontale as.', 'Het tweede getal lees je af op de verticale as.', 'Coördinaten staan altijd tussen haakjes: (4, 1). Zonder haakjes is 4,1 een kommagetal.', 'Bij c: kijk alleen naar het tweede getal van elk punt.'],
    uitleg: ['P(4, 1), Q(4, 3), R(6, 3) en S(2, 5).', 'Q en R hebben allebei 3 als tweede coördinaat.']},
 
   {id: 'aO4', nr: 'O4', deel: '', ctx: 'aO4', dom: DA, route: ['o'], vraag: ['Vul elke regel in.'], type: 'stappen',
@@ -822,7 +909,7 @@ const SECTIES = [
            {letter: 'b', bij: 4, vraag: ['De schat ligt 3 hokjes rechts van West.', 'De schat ligt ook 3 hokjes onder Noord.', 'Bij welk punt ligt de schat?']}],
    velden: [{tpl: 'Noord ({}, {})', ans: [4, 7]}, {tpl: 'Oost ({}, {})', ans: [8, 4]}, {tpl: 'Zuid ({}, {})', ans: [5, 1]}, {tpl: 'West ({}, {})', ans: [1, 4]},
             {tpl: 'De schat ligt bij ({}, {})', ans: [4, 4]}],
-   hint: ['Eerst het getal van de horizontale as, dan het getal van de verticale as.', 'Bij b: begin bij West. Ga 3 hokjes naar rechts.', 'Controleer: ligt dat punt ook 3 hokjes onder Noord?'],
+   hint: ['Denk aan de glazenwasser: eerst het getal van de horizontale as, dan pas omhoog.', 'Bij b: begin bij West. Ga 3 hokjes naar rechts.', 'Controleer: ligt dat punt ook 3 hokjes onder Noord?'],
    uitleg: ['a: Noord (4, 7), Oost (8, 4), Zuid (5, 1) en West (1, 4).', 'b: West is (1, 4). Drie hokjes naar rechts is (4, 4).', 'Noord is (4, 7). Drie hokjes omlaag is ook (4, 4).']},
 
   {id: 'a5', nr: '5', deel: '', ctx: 'huis', dom: DA, route: ['d', 'u'], vraag: ['Tom zegt: bij (5, 3) staat de letter G.', 'Lisa zegt: bij (5, 3) staat de letter H.'], type: 'stappen',
@@ -843,7 +930,7 @@ const SECTIES = [
    velden: [{lab: 'Antwoord:', soort: 'keuze', opties: KEUZE.concat(['E', 'B', 'A', 'C']), ans: 1},
             {tpl: 'De eerste coördinaat van A is {}', ans: [1]}, {tpl: 'A({}, {})', ans: [1, 3]},
             {lab: 'Bij B horen:', soort: 'keuze', opties: KEUZE.concat(['(8, 3)', '(3, 8)']), ans: 1},
-            {tpl: 'C({}, {})', ans: [7, 1]}, {tpl: 'D({}, {})', ans: [2, 1]}, {tpl: 'E({}, {})', ans: [5, 7]}],
+            {tpl: 'C({}, {}),  D({}, {})  en  E({}, {})', ans: [7, 1, 2, 1, 5, 7]}],
    hint: ['Het verst van de horizontale as is het hoogste punt.', 'De eerste coördinaat lees je af op de horizontale as.', 'Eerst opzij, dan omhoog.'],
    uitleg: ['a: E ligt het hoogst.', 'b: A(1, 3)', 'c: B(8, 3), want eerst het getal van de horizontale as.', 'd: C(7, 1), D(2, 1) en E(5, 7).']},
 
@@ -851,10 +938,10 @@ const SECTIES = [
    delen: [{letter: 'a', bij: 0, vraag: ['Welk punt heeft de grootste afstand tot de horizontale as?']},
            {letter: 'b', bij: 1, vraag: ['Welk punt heeft de kleinste afstand tot de verticale as?']},
            {letter: 'c', bij: 2, vraag: ['Schrijf de coördinaten van Q en S op.']},
-           {letter: 'd', bij: 4, vraag: ['Schrijf de coördinaten van R op.']}],
+           {letter: 'd', bij: 3, vraag: ['Schrijf de coördinaten van R op.']}],
    velden: [{lab: 'Antwoord:', soort: 'keuze', opties: KEUZE.concat(['P', 'Q', 'R', 'S', 'T']), ans: 2},
             {lab: 'Antwoord:', soort: 'keuze', opties: KEUZE.concat(['P', 'Q', 'R', 'S', 'T']), ans: 1},
-            {tpl: 'Q({}; {})', ans: [3, 6.5]}, {tpl: 'S({}; {})', ans: [6.5, 3]}, {tpl: 'R({}, {})', ans: [5, 6]}],
+            {tpl: 'Q({}; {})  en  S({}; {})', ans: [3, 6.5, 6.5, 3]}, {tpl: 'R({}, {})', ans: [5, 6]}],
    hint: ['Grootste afstand tot de horizontale as: het hoogste punt.', 'Kleinste afstand tot de verticale as: het punt dat het meest links ligt.', 'Een punt tussen twee lijnen in: dat is een half. Typ 6,5.'],
    uitleg: ['a: Q ligt het hoogst: 6,5 hokjes boven de horizontale as.', 'b: P ligt het meest links: 1 hokje van de verticale as.', 'c: Q(3; 6,5) en S(6,5; 3).', 'd: R(5, 6).']},
 
@@ -901,7 +988,7 @@ const SECTIES = [
 
   {id: 'b4', nr: '4', deel: '', ctx: 'b4', dom: DBB, route: ['o', 'd'], vraag: ['Teken de punten A(2, 1), B(5, 2), C(4, 0), D(1, 5), E(0, 3) en F(3, 4).', 'Klik op het rooster om een punt te zetten.'], type: 'grafiek',
    g: R(6, 6, {oorsprong: 'O'}), pts: [[2, 1], [5, 2], [4, 0], [1, 5], [0, 3], [3, 4]], namen: ['A', 'B', 'C', 'D', 'E', 'F'], min: 6, geenLijn: true,
-   hint: ['Begin bij O. Ga eerst naar rechts en dan omhoog.', 'C(4, 0) ligt op de horizontale as.', 'E(0, 3) ligt op de verticale as.'],
+   hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'C(4, 0) ligt op de horizontale as.', 'E(0, 3) ligt op de verticale as.'],
    uitleg: ['Voor elk punt: eerst naar rechts, dan omhoog.', 'C(4, 0) ligt op de horizontale as.', 'E(0, 3) ligt op de verticale as.']},
 
   {id: 'b5', nr: '5', deel: '', ctx: 'b5', dom: DBB, route: ['o', 'd'], vraag: ['Bij de assen staan nog geen getallen.', 'Zet bij beide assen de getallen 1 tot en met 5.', 'Typ ze in de vakjes bij de assen.'], type: 'stappen',
@@ -919,7 +1006,7 @@ const SECTIES = [
 
   {id: 'b6', nr: '6', deel: '', ctx: 'leeg', dom: DBB, route: ['d', 'u'], vraag: ['Teken de punten P(4, 1), Q(7, 4), R(4, 7) en S(1, 4).', 'Klik ze in deze volgorde aan.', 'De app verbindt S weer met P.'], type: 'grafiek',
    g: R(8, 8, {oorsprong: 'O'}), pts: [[4, 1], [7, 4], [4, 7], [1, 4]], namen: ['P', 'Q', 'R', 'S'], min: 4, volgorde: 'klik', sluit: true,
-   hint: ['Begin bij O. Eerst naar rechts, dan omhoog.', 'Klik eerst P, dan Q, dan R en dan S.'],
+   hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'Klik eerst P, dan Q, dan R en dan S.'],
    uitleg: ['P(4, 1), Q(7, 4), R(4, 7) en S(1, 4).', 'Je krijgt een vierkant dat op zijn punt staat.']},
 
   {id: 'bU1', nr: 'U1', deel: '', ctx: 'leeg', dom: DBB, route: ['u'], vraag: ['Teken een raket.', 'Klik de punten in deze volgorde aan:', '(2, 1), (3, 2), (3, 5), (4; 6,5), (5, 5), (5, 2) en (6, 1).', 'De app verbindt het laatste punt weer met het eerste.'], type: 'grafiek',
@@ -934,7 +1021,7 @@ const SECTIES = [
 
   {id: 'bL', nr: 'L', deel: '', ctx: 'leeg', dom: DBB, route: ['o', 'd', 'u'], vraag: ['Leerdoel: je kunt een punt tekenen.', '', 'Teken de punten A(3, 2), B(5, 4), C(6, 0) en D(0, 5).'], type: 'grafiek',
    g: R(7, 6, {oorsprong: 'O'}), pts: [[3, 2], [5, 4], [6, 0], [0, 5]], namen: ['A', 'B', 'C', 'D'], min: 4, geenLijn: true,
-   hint: ['Begin bij O. Eerst naar rechts, dan omhoog.', 'C ligt op de horizontale as en D op de verticale as.'],
+   hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'C ligt op de horizontale as en D op de verticale as.'],
    uitleg: ['A(3, 2), B(5, 4), C(6, 0) en D(0, 5).']}
  ]},
 
@@ -992,9 +1079,9 @@ const SECTIES = [
    uitleg: ['a: 300 gram.', 'b: 700 gram was het na 8 dagen.', 'c: de grafiek daalt: het katje werd lichter.', 'd: na 4 dagen woog het katje het minst: 250 gram.']},
 
   {id: 'c6', nr: '6', deel: '', ctx: 'zon', dom: DC, route: ['d', 'u'], vraag: ['Lees af in de grafiek.'], type: 'stappen',
-   delen: [{letter: 'a', bij: 0, vraag: ['Wat was de hoogste opbrengst die dag?', 'Hoe laat was dat?']}, {letter: 'b', bij: 2, vraag: ['Hoeveel kW was de opbrengst om 10 uur?']},
-           {letter: 'c', bij: 3, vraag: ['Op welke twee momenten was de opbrengst 3 kW?']}, {letter: 'd', bij: 4, vraag: ['Op welk ander moment was de opbrengst net zo groot als om 10 uur?']}],
-   velden: [{tpl: 'De hoogste opbrengst was {} kW', ans: [4]}, {tpl: 'Dat was om {} uur', ans: [14]}, {tpl: 'Om 10 uur was het {} kW', ans: [1.5]},
+   delen: [{letter: 'a', bij: 0, vraag: ['Wat was de hoogste opbrengst die dag?', 'Hoe laat was dat?']}, {letter: 'b', bij: 1, vraag: ['Hoeveel kW was de opbrengst om 10 uur?']},
+           {letter: 'c', bij: 2, vraag: ['Op welke twee momenten was de opbrengst 3 kW?']}, {letter: 'd', bij: 3, vraag: ['Op welk ander moment was de opbrengst net zo groot als om 10 uur?']}],
+   velden: [{tpl: 'De hoogste opbrengst was {} kW, om {} uur', ans: [4, 14]}, {tpl: 'Om 10 uur was het {} kW', ans: [1.5]},
             {tpl: 'Om {} uur en om {} uur', ans: [12, 16]}, {tpl: 'Om {} uur', ans: [18]}],
    hint: ['Eén hokje op de verticale as is 0,5 kW.', 'Een getal tussen 1 en 2 in typ je zo: 1,5.', 'Bij d: lees eerst de opbrengst om 10 uur af. Zoek die hoogte later op de dag.'],
    uitleg: ['a: 4 kW, om 14 uur.', 'b: om 10 uur 1,5 kW.', 'c: 3 kW om 12 uur en om 16 uur.', 'd: 1,5 kW is het ook om 18 uur.']},
@@ -1174,6 +1261,9 @@ Object.assign(CTX, {
   tA: {intro: [], graf: graf(R(7, 6), {letters: [[3, 5, 'A'], [6, 2, 'B']]})},
   tK: {intro: [], graf: graf(R(6, 6), {letters: [[2, 4, 'K']]})},
   tPQR: {intro: [], graf: graf(R(7, 7), {letters: [[1, 3, 'P'], [5, 3, 'Q'], [5, 6, 'R']]})},
+  tVert: {intro: [], graf: graf(R(7, 7, {oorsprong: 'O'}), {letters: [[0, 6, 'A', 9, -6], [6, 0, 'B', 9, -10], [6, 6, 'C']]})},
+  tC: {intro: [], graf: graf(R(6, 5, {oorsprong: 'O'}), {letters: [[5, 3, 'C']]})},
+  tConst: {intro: ['Kijk naar de stukken van de grafiek.'], graf: graf({x: [0, 6], y: [0, 5], xs: 1, ys: 1, lx: 'tijd in uren', ly: 'hoogte in m'}, {lijnen: [lijn([[0, 1], [2, 4], [4, 4], [6, 1]], {glad: false})]})},
   tTemp: {intro: ['De grafiek laat de temperatuur op een dag zien.'], graf: graf(TEMP([0, 24], [0, 30], {xs: 2, ys: 5}), {lijnen: [lijn(KT1)]})},
   tTab: {intro: ['Lotte meet elk uur de temperatuur.']},
   tKleur: {intro: ['De grafiek laat de hoogte van een ballon zien.']},
@@ -1191,14 +1281,14 @@ const TOETS_BRON = [
   {id: 't2', nr: '2', deel: '', ctx: 'tK', dom: DT, vraag: ['Welke coördinaten heeft punt K?'], type: 'mk', opties: ['(2, 4)', '(4, 2)', '(4, 4)'], ans: 0, hint: [], uitleg: ['K ligt 2 hokjes naar rechts en 4 hokjes omhoog.', 'K(2, 4).']},
   {id: 't3', nr: '3', deel: '', ctx: 'tPQR', dom: DT, vraag: ['Van welke twee punten is de eerste coördinaat gelijk?'], type: 'mk', opties: ['P en Q', 'Q en R', 'P en R'], ans: 1, hint: [], uitleg: ['P(1, 3), Q(5, 3) en R(5, 6).', 'Q en R hebben allebei 5 als eerste coördinaat.']},
   {id: 't4', nr: '4', deel: '', ctx: 't0', dom: DT, vraag: ['Teken de punten A(4, 1), B(0, 3) en C(5, 5).'], type: 'grafiek', g: R(6, 6, {oorsprong: 'O'}), pts: [[4, 1], [0, 3], [5, 5]], namen: ['A', 'B', 'C'], min: 3, geenLijn: true, hint: [], uitleg: ['A: 4 naar rechts en 1 omhoog.', 'B(0, 3) ligt op de verticale as.', 'C: 5 naar rechts en 5 omhoog.']},
-  {id: 't5', nr: '5', deel: '', ctx: 't0', dom: DT, vraag: ['Welk punt ligt op de verticale as?'], type: 'mk', opties: ['(0, 6)', '(6, 0)', '(6, 6)'], ans: 0, hint: [], uitleg: ['Op de verticale as is het eerste getal 0.', 'Dat is (0, 6).']},
-  {id: 't6', nr: '6', deel: '', ctx: 't0', dom: DT, vraag: ['Vul in.'], type: 'stappen', velden: [{tpl: 'Voor C(5, 3) ga je vanaf O {} hokjes naar rechts en {} hokjes omhoog.', ans: [5, 3]}, {tpl: 'De oorsprong O heeft de coördinaten ({}, {})', ans: [0, 0]}], hint: [], uitleg: ['C(5, 3): 5 naar rechts en 3 omhoog.', 'O(0, 0).']},
+  {id: 't5', nr: '5', deel: '', ctx: 'tVert', dom: DT, vraag: ['Welk punt ligt op de verticale as?'], type: 'mk', opties: ['A(0, 6)', 'B(6, 0)', 'C(6, 6)'], ans: 0, hint: [], uitleg: ['Op de verticale as is het eerste getal 0.', 'Dat is (0, 6).']},
+  {id: 't6', nr: '6', deel: '', ctx: 'tC', dom: DT, vraag: ['Vul in.'], type: 'stappen', velden: [{tpl: 'Voor C(5, 3) ga je vanaf O {} hokjes naar rechts en {} hokjes omhoog.', ans: [5, 3]}, {tpl: 'De oorsprong O heeft de coördinaten ({}, {})', ans: [0, 0]}], hint: [], uitleg: ['C(5, 3): 5 naar rechts en 3 omhoog.', 'O(0, 0).']},
   {id: 't7', nr: '7', deel: '', ctx: 'tTemp', dom: DT, vraag: ['Hoe warm was het om 6 uur?'], type: 'stappen', velden: [{tpl: 'Om 6 uur was het {} °C', ans: [5]}], hint: [], uitleg: ['Zoek 6 op de horizontale as. Ga omhoog en dan naar links.', 'Om 6 uur was het 5 °C.']},
   {id: 't8', nr: '8', deel: '', ctx: 'tTemp', dom: DT, vraag: ['Op welke twee tijden was het 15 °C?', 'Vul de vroegste tijd eerst in.'], type: 'stappen', velden: [{tpl: 'Om {} uur en om {} uur', ans: [10, 22]}], hint: [], uitleg: ['Zoek 15 op de verticale as. Ga naar rechts.', 'Je raakt de grafiek bij 10 uur en bij 22 uur.']},
   {id: 't9', nr: '9', deel: '', ctx: 'tTemp', dom: DT, vraag: ['Wat was de hoogste temperatuur?', 'Hoe laat was dat?'], type: 'stappen', velden: [{tpl: 'De hoogste temperatuur was {} °C', ans: [25]}, {tpl: 'Dat was om {} uur', ans: [14]}], hint: [], uitleg: ['Het hoogste punt is bij 14 uur.', 'Toen was het 25 °C.']},
   {id: 't10', nr: '10', deel: '', ctx: 'tTab', dom: DT, vraag: ['Teken de grafiek bij de tabel.'], type: 'grafiek', g: {x: [0, 5], y: [0, 6], xs: 1, ys: 1, lx: 'tijd in uren', ly: 'temperatuur in °C'}, bron: [Object.assign({nr: '', deel: ''}, T_TOETS)], pts: ptsVan(T_TOETS), min: 5, volgorde: true, glad: true, hint: [], uitleg: ['De punten zijn (0, 2), (1, 4), (2, 5), (3, 3) en (4, 4).']},
   {id: 't11', nr: '11', deel: '', ctx: 'tKleur', dom: DT, vraag: ['Kleur alle dalende stukken van de grafiek rood.'], type: 'kleur', g: {x: [0, 10], y: [0, 7], xs: 1, ys: 1, lx: 'tijd in minuten', ly: 'hoogte in m'}, delen: DELEN_TOETS, kleuren: ['rood'], ans: {tk2: 'rood', tk5: 'rood'}, hint: [], uitleg: ['De grafiek daalt van 2 tot 4 minuten en van 8 tot 10 minuten.']},
-  {id: 't12', nr: '12', deel: '', ctx: 't0', dom: DT, vraag: ['Een stuk van een grafiek blijft even hoog.', 'Hoe heet zo’n stuk?'], type: 'mk', opties: ['stijgend', 'dalend', 'constant'], ans: 2, hint: [], uitleg: ['Blijft de grafiek even hoog, dan is hij constant.']},
+  {id: 't12', nr: '12', deel: '', ctx: 'tConst', dom: DT, vraag: ['Van 2 tot 4 uur blijft de grafiek even hoog.', 'Hoe heet zo’n stuk?'], type: 'mk', opties: ['stijgend', 'dalend', 'constant'], ans: 2, hint: [], uitleg: ['Blijft de grafiek even hoog, dan is hij constant.']},
   {id: 't13', nr: '13', deel: '', ctx: 'tZaag', dom: DT, vraag: ['Welke stapgrootte is er op de assen gebruikt?'], type: 'stappen', velden: [{tpl: 'Horizontaal: {} uur', ans: [2]}, {tpl: 'Verticaal: {} graden', ans: [4]}], hint: [], uitleg: ['Horizontaal: 6, 8, 10, … Dat is 2 uur.', 'Verticaal: 16, 20, 24, … Dat is 4 graden.']},
   {id: 't14', nr: '14', deel: '', ctx: 'tZaag', dom: DT, vraag: ['Waarom staat er op de assen een zaagtand?'], type: 'mk', opties: ['Zo voorkom je een groot leeg deel.', 'De temperatuur daalt.', 'De grafiek begint bij 0.'], ans: 0, hint: [], uitleg: ['Met een zaagtand voorkom je een groot leeg deel in het assenstelsel.']},
   {id: 't15', nr: '15', deel: '', ctx: 'tBal', dom: DT, vraag: ['Over welk verband gaat deze grafiek?'], type: 'mk', opties: ['tijd en hoogte', 'hoogte en temperatuur', 'tijd en temperatuur'], ans: 0, hint: [], uitleg: ['Bij de assen staan tijd in minuten en hoogte in m.', 'Het verband is tijd en hoogte.']}
@@ -1213,7 +1303,7 @@ SECTIES.forEach(s => { if (!s.toets) s.niveau = ['b']; });
 const KDA = 'Grafieken · Kader § 4.1 Assenstelsel en coördinaten', KDB = 'Grafieken · Kader § 4.2 Werken met coördinaten', KDC = 'Grafieken · Kader § 4.3 Grafieken aflezen',
       KDD = 'Grafieken · Kader § 4.4 Grafieken tekenen', KDE = 'Grafieken · Kader § 4.5 Wiskunde is overal';
 // meer grafieken naast elkaar
-const rijGraf = lijst => () => { const d = document.createElement('div'); d.className = 'twee-graf'; d.style.gridTemplateColumns = `repeat(${Math.min(lijst.length, 2)}, 1fr)`;
+const rijGraf = lijst => () => { const d = document.createElement('div'); d.className = 'twee-graf' + (lijst.length > 2 ? ' drie' : ''); d.style.gridTemplateColumns = `repeat(${Math.min(lijst.length, 2)}, 1fr)`;
   lijst.forEach(([titel, cfg, opt]) => { const f = document.createElement('figure'); f.innerHTML = `<figcaption>${esc(titel)}</figcaption>`; f.appendChild(maakGrafiek(cfg, opt || {})); d.appendChild(f); }); return d; };
 const zonderGetal = {labTekstX: () => null, labTekstY: () => null};
 
@@ -1222,11 +1312,14 @@ const POLDER = [[0.3, 1], [2, 0.4], [5, 0.6], [8, 0.3], [11.6, 0.7], [11.7, 3], 
 Object.assign(CTX, {
   kaKaart: {intro: ['Dit is een kaartje van de Waterpolder.', 'Bij acht plaatsen staat een stip.'],
     graf: graf(R(12, 6, {oorsprong: 'O'}), {vormen: [{pts: POLDER, glad: true, vul: '#E6F6EC', kleur: '#16965A'}],
-      namen: [[1, 5, 'Havenstad'], [2.5, 4, 'Duinwijk'], [4, 3, 'Molendorp'], [6.5, 2, 'Kerkveld'], [8, 5, 'Bosrand'], [9, 1, 'Zandbeek'], [11, 3.5, 'Polderhoek', -40, -12], [3, 2, 'Strandpaal']]})},
-  kaPunten: {intro: [], graf: graf(R(6, 4, {oorsprong: 'O'}), {letters: [[2, 1, 'A'], [4.5, 2, 'B'], [4, 0, 'C', 9, -10], [1, 2.5, 'D'], [0, 3, 'E', 9, -6]]})},
-  kaO4: {intro: [], graf: graf(R(6, 5, {oorsprong: 'O'}), {letters: [[3, 2, 'P'], [1.5, 4, 'Q'], [5, 3.5, 'R']]})},
+      namen: [[1, 5, 'Havenstad'], [2, 4, 'Duinwijk'], [4, 3, 'Molendorp'], [6, 2, 'Kerkveld'], [8, 5, 'Bosrand'], [9, 1, 'Zandbeek'], [11, 3, 'Polderhoek', -8, -8], [3, 2, 'Strandpaal']]})},
+  kaPunten: {intro: [], graf: graf(R(6, 4, {oorsprong: 'O'}), {letters: [[2, 1, 'A'], [5, 2, 'B'], [4, 0, 'C', 9, -10], [1, 3, 'D'], [0, 4, 'E', 9, -6]]})},
+  kaO4: {intro: [], graf: graf(R(6, 5, {oorsprong: 'O'}), {letters: [[3, 2, 'P'], [1, 4, 'Q'], [5, 3, 'R']]})},
   kaU1: {intro: ['ABCD is een rechthoek.', 'Je ziet de hoekpunten A, B en C.'], graf: graf(R(8, 6, {oorsprong: 'O'}), {letters: [[1, 1, 'A', -20, 20], [7, 1, 'B'], [7, 5, 'C']]})},
-  kaL: {intro: [], graf: graf(R(6, 5, {oorsprong: 'O'}), {letters: [[3, 4, 'A'], [0, 2, 'B', 9, -6], [5.5, 1, 'C'], [2, 0, 'D', 9, -10]]})}
+  kaA3: {intro: [], graf: graf(R(8, 7, {oorsprong: 'O'}), {letters: [[0, 7, 'A', 9, -6], [7, 0, 'B', 9, -10], [4, 0, 'C', 9, -10], [0, 4, 'D', 9, -6]]})},
+  kaO5: {intro: [], graf: graf(R(6, 5, {oorsprong: 'O'}), {letters: [[3, 2, 'P']]})},
+  kbO4: {intro: [], graf: graf(R(6, 4, {oorsprong: 'O'}), {letters: [[5, 2.5, 'P']]})},
+  kaL: {intro: [], graf: graf(R(6, 5, {oorsprong: 'O'}), {letters: [[3, 4, 'A'], [0, 2, 'B', 9, -6], [5, 1, 'C'], [2, 0, 'D', 9, -10]]})}
 });
 
 /* ---------- kader § 4.2 ---------- */
@@ -1293,7 +1386,7 @@ Object.assign(CTX, {
 /* ---------- kader § 4.5 ---------- */
 const GROEI_GEM = [[1, 75], [2, 85], [3, 95], [4, 105], [5, 110], [6, 115]];
 const groeiLijnen = () => [lijn(GROEI_GEM.map(p => [p[0], p[1] + 10]), {kleur: '#1F9BB0'}), lijn(GROEI_GEM), lijn(GROEI_GEM.map(p => [p[0], p[1] - 10]), {kleur: '#1F9BB0'})];
-const GROEI_CFG = {x: [0, 6], y: [60, 130], xs: 1, ys: 5, labY: 10, zaagY: true, lx: 'leeftijd in jaren', ly: 'lengte in cm'};
+const GROEI_CFG = {x: [0, 6], y: [50, 130], xs: 1, ys: 5, labY: 10, zaagY: true, lx: 'leeftijd in jaren', ly: 'lengte in cm'};
 const DELEN_LIDA = [
   {id: 'g1', naam: 'van 0 tot 2 jaar', glad: true, pts: [[0, 50], [1, 70], [2, 85]]},
   {id: 'g2', naam: 'van 2 tot 10 jaar', glad: true, pts: [[2, 85], [6, 108], [10, 130]]},
@@ -1319,43 +1412,43 @@ CTX.kePark.graf = graf({x: [0, 90], y: [0, 8], xs: 10, ys: 1, lx: 'tijd in minut
 SECTIES.push(
  /* ---------- KADER LEVEL 1 · § 4.1 ---------- */
  {id: 'k1', titel: '§ 4.1 Coördinaten', niveau: ['k'], items: [
-  {id: 'ka', theorie: true, titel: 'Uitleg: roosterpunten en kommagetallen', ctx: 'uitleg', anim: {soort: 'rooster'},
-   controle: {vraag: 'Punt M ligt 3 hokjes naar rechts en 2 en een half hokje omhoog. Hoe schrijf je M?', opties: ['M(3; 2,5)', 'M(3, 2, 5)', 'M(2,5; 3)'], ans: 0, terug: 3, tip: 'Kijk nog eens hoe je B opschrijft.'}},
+  {id: 'ka', theorie: true, titel: 'Uitleg: assenstelsel en coördinaten', ctx: 'uitleg', anim: {soort: 'coord'},
+   controle: {vraag: 'Punt K ligt 5 hokjes naar rechts en 2 hokjes omhoog. Wat zijn de coördinaten van K?', opties: ['(5, 2)', '(2, 5)', '(5, 5)'], ans: 0, terug: 2, tip: 'Denk aan de glazenwasser: eerst opzij, dan omhoog.'}},
 
   {id: 'kA1', nr: '1', deel: '', ctx: 'kaKaart', dom: KDA, vraag: ['Lees af op de kaart.'], type: 'stappen',
    delen: [{letter: 'a', bij: 0, vraag: ['Welke plaats ligt bij (4, 3)?']}, {letter: 'b', bij: 1, vraag: ['Schrijf de coördinaten van Bosrand op.']},
-           {letter: 'c', bij: 2, vraag: ['Drie plaatsen liggen niet op een roosterpunt.', 'Welke plaatsen zijn dat?']}],
+           {letter: 'c', bij: 2, vraag: ['Welke plaats ligt bij (11, 3)?']}],
    velden: [{lab: 'Bij (4, 3) ligt:', soort: 'keuze', opties: KEUZE.concat(['Strandpaal', 'Molendorp', 'Kerkveld', 'Duinwijk']), ans: 2},
             {tpl: 'Bosrand ({}, {})', ans: [8, 5]},
-            {lab: 'Antwoord:', soort: 'keuze', opties: KEUZE.concat(['Duinwijk, Kerkveld en Polderhoek', 'Havenstad, Bosrand en Zandbeek', 'Strandpaal, Molendorp en Kerkveld']), ans: 1}],
-   hint: ['Eerst het getal van de horizontale as, dan het getal van de verticale as.', 'Een roosterpunt ligt op een kruispunt van twee roosterlijnen.', 'Kijk welke stippen tussen twee lijnen in liggen.'],
-   uitleg: ['a: bij (4, 3) ligt Molendorp.', 'b: Bosrand (8, 5).', 'c: Duinwijk, Kerkveld en Polderhoek liggen tussen de lijnen in.']},
+            {lab: 'Bij (11, 3) ligt:', soort: 'keuze', opties: KEUZE.concat(['Bosrand', 'Zandbeek', 'Polderhoek', 'Kerkveld']), ans: 3}],
+   hint: ['Denk aan de glazenwasser: eerst het getal van de horizontale as, dan pas omhoog.', 'Zoek eerst het getal op de horizontale as.', 'Ga daarna omhoog tot het tweede getal.'],
+   uitleg: ['a: bij (4, 3) ligt Molendorp.', 'b: Bosrand (8, 5).', 'c: bij (11, 3) ligt Polderhoek.']},
 
-  {id: 'kA2', nr: '2', deel: '', ctx: 'kaPunten', dom: KDA, vraag: ['Kijk naar de punten A tot en met E.'], type: 'stappen', eind: 'WI/K/6.1 (KB) · coördinaten met kommagetallen · kerndoel 13',
-   delen: [{letter: 'a', bij: 0, vraag: ['A en C zijn roosterpunten.', 'Schrijf hun coördinaten op.']},
-           {letter: 'b', bij: 2, vraag: ['B en D zijn geen roosterpunten.', 'Schrijf hun coördinaten op.', 'Gebruik een puntkomma.']},
+  {id: 'kA2', nr: '2', deel: '', ctx: 'kaPunten', dom: KDA, vraag: ['Kijk naar de punten A tot en met E.'], type: 'stappen',
+   delen: [{letter: 'a', bij: 0, vraag: ['Schrijf de coördinaten van A en C op.']},
+           {letter: 'b', bij: 2, vraag: ['Schrijf de coördinaten van B en D op.']},
            {letter: 'c', bij: 4, vraag: ['Welk punt ligt op de verticale as?']}],
-   velden: [{tpl: 'A({}, {})', ans: [2, 1]}, {tpl: 'C({}, {})', ans: [4, 0]}, {tpl: 'B({}; {})', ans: [4.5, 2]}, {tpl: 'D({}; {})', ans: [1, 2.5]},
+   velden: [{tpl: 'A({}, {})', ans: [2, 1]}, {tpl: 'C({}, {})', ans: [4, 0]}, {tpl: 'B({}, {})', ans: [5, 2]}, {tpl: 'D({}, {})', ans: [1, 3]},
             {lab: 'Antwoord:', soort: 'keuze', opties: KEUZE.concat(['A', 'B', 'C', 'D', 'E']), ans: 5}],
-   hint: ['Eerst opzij, dan omhoog.', 'Ligt een punt tussen twee lijnen in? Dan is het een half: typ bijvoorbeeld 4,5.', 'Op de verticale as is de eerste coördinaat 0.'],
-   uitleg: ['a: A(2, 1) en C(4, 0).', 'b: B(4,5; 2) en D(1; 2,5).', 'c: E(0, 3) ligt op de verticale as.']},
+   hint: ['Denk aan de glazenwasser: eerst opzij naar het goede raam, dan pas omhoog.', 'C ligt op de horizontale as. Hij klimt dus 0 hokjes.', 'Op de verticale as is de eerste coördinaat 0.'],
+   uitleg: ['a: A(2, 1) en C(4, 0).', 'b: B(5, 2) en D(1, 3).', 'c: E(0, 4) ligt op de verticale as.']},
 
-  {id: 'kA3', nr: '3', deel: '', ctx: 'leeg', dom: KDA, vraag: ['Welke punten liggen op de horizontale as?', 'Kies twee antwoorden.'], type: 'mk', multi: true, eind: 'WI/K/3.7 (KB) · wiskundetaal: assen en oorsprong · kerndoel 14',
-   opties: ['(0, 7)', '(7, 0)', '(2,5; 0)', '(0; 2,5)'], ans: [1, 2],
-   hint: ['Een punt op de horizontale as ligt niet hoger of lager dan de as.', 'De tweede coördinaat is dan 0.'],
-   uitleg: ['Op de horizontale as is de tweede coördinaat 0.', 'Dat zijn (7, 0) en (2,5; 0).']},
+  {id: 'kA3', nr: '3', deel: '', ctx: 'kaA3', dom: KDA, vraag: ['Welke punten liggen op de horizontale as?', 'Kies twee antwoorden.'], type: 'mk', multi: true, eind: 'WI/K/3.7 (KB) · wiskundetaal: assen en oorsprong · kerndoel 14',
+   opties: ['A(0, 7)', 'B(7, 0)', 'C(4, 0)', 'D(0, 4)'], ans: [1, 2],
+   hint: ['Een punt op de horizontale as ligt op de grond.', 'De glazenwasser klimt dan niet. De tweede coördinaat is 0.'],
+   uitleg: ['Op de horizontale as is de tweede coördinaat 0.', 'Dat zijn B(7, 0) en C(4, 0).']},
 
   {id: 'kAO4', nr: 'O4', deel: '', ctx: 'kaO4', dom: KDA, route: ['o'], vraag: ['Vul elke regel in.'], type: 'stappen',
-   delen: [{letter: 'a', bij: 0, vraag: ['Kijk naar punt P.']}, {letter: 'b', bij: 3, vraag: ['Punt Q ligt niet op een roosterpunt.']}, {letter: 'c', bij: 5, vraag: ['Schrijf de coördinaten van R op.']}],
+   delen: [{letter: 'a', bij: 0, vraag: ['Kijk naar punt P.']}, {letter: 'b', bij: 3, vraag: ['Schrijf de coördinaten van Q op.']}, {letter: 'c', bij: 4, vraag: ['Schrijf de coördinaten van R op.']}],
    velden: [{tpl: 'Op de horizontale as lees je {}', ans: [3]}, {tpl: 'Op de verticale as lees je {}', ans: [2]}, {tpl: 'Dus P({}, {})', ans: [3, 2]},
-            {tpl: 'Q ligt precies tussen 1 en 2. Dat is {}', ans: [1.5]}, {tpl: 'Q({}; {})', ans: [1.5, 4]}, {tpl: 'R({}; {})', ans: [5, 3.5]}],
-   hint: ['Ga vanaf P recht naar beneden en lees af.', 'Precies tussen 1 en 2 in is 1,5.', 'Bij R ligt het tweede getal tussen 3 en 4.'],
-   uitleg: ['a: P(3, 2).', 'b: Q(1,5; 4).', 'c: R(5; 3,5).']},
+            {tpl: 'Q({}, {})', ans: [1, 4]}, {tpl: 'R({}, {})', ans: [5, 3]}],
+   hint: ['Ga vanaf P recht naar beneden en lees af. Daar staat de ladder.', 'Ga vanaf P recht naar links en lees af.', 'Eerst het getal van de horizontale as.'],
+   uitleg: ['a: P(3, 2).', 'b: Q(1, 4).', 'c: R(5, 3).']},
 
-  {id: 'kAO5', nr: 'O5', deel: '', ctx: 'leeg', dom: KDA, route: ['o'], vraag: ['Een punt ligt 3 en een half hokje naar rechts.', 'Het ligt 2 hokjes omhoog.', '', 'Hoe schrijf je de coördinaten op?'], type: 'mk',
-   opties: ['(3,5; 2)', '(3, 5, 2)', '(2; 3,5)', '(3,5, 2)'], ans: 0, eind: 'WI/K/6.1 (KB) · coördinaten met kommagetallen · kerndoel 13',
-   hint: ['Eerst het getal voor opzij, dan het getal voor omhoog.', 'Staat er een kommagetal in? Zet dan een puntkomma tussen de getallen.'],
-   uitleg: ['Opzij: 3,5. Omhoog: 2.', 'Met een puntkomma: (3,5; 2).']},
+  {id: 'kAO5', nr: 'O5', deel: '', ctx: 'kaO5', dom: KDA, route: ['o'], vraag: ['Punt P ligt 3 hokjes naar rechts.', 'P ligt 2 hokjes omhoog.', '', 'Hoe schrijf je de coördinaten van P op?'], type: 'mk',
+   opties: ['(3, 2)', '(2, 3)', '(3, 3)', '(5, 0)'], ans: 0,
+   hint: ['Denk aan de glazenwasser.', 'Eerst het getal voor opzij, dan het getal voor omhoog.', 'Coördinaten staan altijd tussen haakjes. Zonder haakjes is 3,2 een kommagetal.'],
+   uitleg: ['Opzij: 3. Omhoog: 2.', 'De coördinaten zijn (3, 2).']},
 
   {id: 'kA4', nr: '4', deel: '', ctx: 'kaKaart', dom: KDA, route: ['o', 'd'], vraag: ['Gebruik de kaart van de Waterpolder.'], type: 'stappen',
    delen: [{letter: 'a', bij: 0, vraag: ['Je fietst van Strandpaal naar Bosrand.', 'Hoeveel hokjes ga je naar rechts en omhoog?']},
@@ -1367,10 +1460,10 @@ SECTIES.push(
    hint: ['Strandpaal is (3, 2) en Bosrand is (8, 5).', 'Even ver van de horizontale as: dezelfde tweede coördinaat.', 'Het dichtst bij de horizontale as: de kleinste tweede coördinaat.'],
    uitleg: ['a: van (3, 2) naar (8, 5): 5 naar rechts en 3 omhoog.', 'b: Havenstad (1, 5) en Bosrand (8, 5) hebben allebei 5 als tweede coördinaat.', 'c: Zandbeek (9, 1) ligt het laagst.']},
 
-  {id: 'kA5', nr: '5', deel: '', ctx: 'kaKaart', dom: KDA, route: ['d', 'u'], vraag: ['Drie plaatsen liggen niet op een roosterpunt.', 'Schrijf hun coördinaten op.', 'Gebruik een puntkomma tussen de coördinaten.'], type: 'stappen', eind: 'WI/K/6.1 (KB) · coördinaten met kommagetallen · kerndoel 13',
-   velden: [{tpl: 'Duinwijk ({}; {})', ans: [2.5, 4]}, {tpl: 'Kerkveld ({}; {})', ans: [6.5, 2]}, {tpl: 'Polderhoek ({}; {})', ans: [11, 3.5]}],
-   hint: ['Ligt een stip tussen twee lijnen in? Dan is het een half.', 'Typ een half zo: 2,5.', 'Eerst opzij, dan omhoog.'],
-   uitleg: ['Duinwijk (2,5; 4), Kerkveld (6,5; 2) en Polderhoek (11; 3,5).']},
+  {id: 'kA5', nr: '5', deel: '', ctx: 'kaKaart', dom: KDA, route: ['d', 'u'], vraag: ['Schrijf de coördinaten van deze drie plaatsen op.'], type: 'stappen',
+   velden: [{tpl: 'Duinwijk ({}, {})', ans: [2, 4]}, {tpl: 'Kerkveld ({}, {})', ans: [6, 2]}, {tpl: 'Polderhoek ({}, {})', ans: [11, 3]}],
+   hint: ['Denk aan de glazenwasser: eerst opzij, dan pas omhoog.', 'Lees het eerste getal af op de horizontale as.'],
+   uitleg: ['Duinwijk (2, 4), Kerkveld (6, 2) en Polderhoek (11, 3).']},
 
   {id: 'kAU1', nr: 'U1', deel: '', ctx: 'kaU1', dom: KDA, route: ['u'], vraag: ['Gebruik de coördinaten om de vragen te beantwoorden.'], type: 'stappen', eind: 'WI/K/3.3 (KB) · een aanpak bedenken met coördinaten · kerndoel 14',
    delen: [{letter: 'a', bij: 0, vraag: ['Welke coördinaten heeft hoekpunt D?']}, {letter: 'b', bij: 1, vraag: ['Punt E ligt precies in het midden van AB.', 'Welke coördinaten heeft E?']},
@@ -1379,21 +1472,21 @@ SECTIES.push(
    hint: ['D ligt recht boven A en recht links van C.', 'AB is 6 hokjes lang. Het midden ligt 3 hokjes rechts van A.', 'De rechthoek is 4 hokjes hoog. Het midden ligt 2 hokjes boven E.'],
    uitleg: ['a: D(1, 5).', 'b: E ligt 3 hokjes rechts van A: E(4, 1).', 'c: M ligt 2 hokjes boven E: M(4, 3).']},
 
-  {id: 'kAU2', nr: 'U2', deel: '', ctx: 'leeg', dom: KDA, route: ['u'], vraag: ['Punt R ligt precies in het midden tussen P(2; 1,5) en Q(5; 1,5).', '', 'Teken punt R.', 'Klik op het rooster. Je kunt ook tussen twee lijnen klikken.'], type: 'grafiek',
-   g: R(6, 4, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), letters: [[2, 1.5, 'P'], [5, 1.5, 'Q']], pts: [[3.5, 1.5]], namen: ['R'], min: 1, geenLijn: true, eind: 'WI/K/3.3 (KB) · een aanpak bedenken met coördinaten · kerndoel 14',
-   hint: ['P en Q liggen even hoog: allebei op 1,5.', 'Van P naar Q is 3 hokjes. De helft is 1,5 hokje.', '2 + 1,5 = 3,5'],
-   uitleg: ['Van P naar Q is 3 hokjes. De helft is 1,5.', 'R ligt 1,5 hokje rechts van P: R(3,5; 1,5).']},
+  {id: 'kAU2', nr: 'U2', deel: '', ctx: 'leeg', dom: KDA, route: ['u'], vraag: ['Punt R ligt precies in het midden tussen P(1, 2) en Q(5, 2).', '', 'Teken punt R.', 'Klik op het rooster.'], type: 'grafiek',
+   g: R(6, 4, {oorsprong: 'O'}), letters: [[1, 2, 'P'], [5, 2, 'Q']], pts: [[3, 2]], namen: ['R'], min: 1, geenLijn: true, eind: 'WI/K/3.3 (KB) · een aanpak bedenken met coördinaten · kerndoel 14',
+   hint: ['P en Q liggen even hoog: allebei op 2.', 'Van P naar Q is 4 hokjes. De helft is 2 hokjes.', '1 + 2 = 3'],
+   uitleg: ['Van P naar Q is 4 hokjes. De helft is 2.', 'R ligt 2 hokjes rechts van P: R(3, 2).']},
 
-  {id: 'kAL', nr: 'L', deel: '', ctx: 'kaL', dom: KDA, route: ['o', 'd', 'u'], vraag: ['Leerdoel: je kunt coördinaten aflezen, ook met kommagetallen.', '', 'Vul de coördinaten in.'], type: 'stappen',
-   velden: [{tpl: 'A({}, {})', ans: [3, 4]}, {tpl: 'B({}, {})', ans: [0, 2]}, {tpl: 'C({}; {})', ans: [5.5, 1]}, {tpl: 'D({}, {})', ans: [2, 0]}],
-   hint: ['Eerst opzij, dan omhoog.', 'B ligt op de verticale as en D op de horizontale as.'],
-   uitleg: ['A(3, 4), B(0, 2), C(5,5; 1) en D(2, 0).']}
+  {id: 'kAL', nr: 'L', deel: '', ctx: 'kaL', dom: KDA, route: ['o', 'd', 'u'], vraag: ['Leerdoel: je kunt coördinaten aflezen.', '', 'Vul de coördinaten in.'], type: 'stappen',
+   velden: [{tpl: 'A({}, {})', ans: [3, 4]}, {tpl: 'B({}, {})', ans: [0, 2]}, {tpl: 'C({}, {})', ans: [5, 1]}, {tpl: 'D({}, {})', ans: [2, 0]}],
+   hint: ['Denk aan de glazenwasser: eerst opzij naar het goede raam, dan pas omhoog.', 'B ligt op de verticale as en D op de horizontale as.'],
+   uitleg: ['A(3, 4), B(0, 2), C(5, 1) en D(2, 0).']}
  ]},
 
  /* ---------- KADER LEVEL 2 · § 4.2 ---------- */
  {id: 'k2', titel: '§ 4.2 Punten en lijnen', niveau: ['k'], items: [
-  {id: 'kb', theorie: true, titel: 'Uitleg: de oorsprong en punten tekenen', ctx: 'uitleg', anim: {soort: 'oorsprong'},
-   controle: {vraag: 'Welk punt ligt op de verticale as?', opties: ['(0, 5)', '(5, 0)', '(5, 5)'], ans: 0, terug: 2, tip: 'Kijk nog eens: op de verticale as ga je niet opzij.'}},
+  {id: 'kb', theorie: true, titel: 'Uitleg: roosterpunten en kommagetallen', ctx: 'uitleg', anim: {soort: 'rooster'},
+   controle: {vraag: 'Punt M ligt 3 hokjes naar rechts en 2 en een half hokje omhoog. Hoe schrijf je M?', opties: ['M(3; 2,5)', 'M(3, 2, 5)', 'M(2,5; 3)'], ans: 0, terug: 3, tip: 'Kijk nog eens hoe je B opschrijft.'}},
 
   {id: 'kB1', nr: '1', deel: '', ctx: 'kbAssen', dom: KDB, vraag: ['Zet langs de horizontale as de getallen 1 tot en met 8.', 'Zet langs de verticale as de getallen 1 tot en met 6.', 'Typ ze in de vakjes bij de assen.'], type: 'stappen', eind: 'WI/K/6.1 (KB) · een assenstelsel maken · kerndoel 13',
    delen: [{letter: 'b', bij: 0, vraag: ['Het snijpunt van de assen heeft een naam.', 'Hoe heet dit punt?']}],
@@ -1404,7 +1497,7 @@ SECTIES.push(
 
   {id: 'kB2', nr: '2', deel: '', ctx: 'leeg', dom: KDB, vraag: ['Teken de punten A(3, 2), B(6, 0), C(0, 4), D(5, 5) en E(1,5; 3).', 'Klik op het rooster.'], type: 'grafiek',
    g: R(7, 6, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[3, 2], [6, 0], [0, 4], [5, 5], [1.5, 3]], namen: ['A', 'B', 'C', 'D', 'E'], min: 5, geenLijn: true,
-   hint: ['Begin bij O. Ga eerst naar rechts en dan omhoog.', 'B ligt op de horizontale as. C ligt op de verticale as.', 'E ligt tussen 1 en 2 in.'],
+   hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'B ligt op de horizontale as. C ligt op de verticale as.', 'E ligt tussen 1 en 2 in.'],
    uitleg: ['A(3, 2), B(6, 0), C(0, 4), D(5, 5) en E(1,5; 3).', 'E ligt precies tussen twee roosterlijnen.']},
 
   {id: 'kB3', nr: '3', deel: '', ctx: 'leeg', dom: KDB, vraag: ['Teken de punten A(1, 1), B(5, 1), C(6, 4) en D(2, 4).', 'Klik ze in deze volgorde aan.', 'De app verbindt A met B, B met C, C met D en D met A.'], type: 'grafiek',
@@ -1412,7 +1505,7 @@ SECTIES.push(
    hint: ['A(1, 1): 1 naar rechts en 1 omhoog.', 'Klik eerst A, dan B, dan C en dan D.'],
    uitleg: ['A(1, 1), B(5, 1), C(6, 4) en D(2, 4).', 'Je krijgt een scheve rechthoek: een parallellogram.']},
 
-  {id: 'kBO4', nr: 'O4', deel: '', ctx: 'leeg', dom: KDB, route: ['o'], vraag: ['Je wilt punt P(5; 2,5) tekenen.', 'Vul elke regel in.'], type: 'stappen',
+  {id: 'kBO4', nr: 'O4', deel: '', ctx: 'kbO4', dom: KDB, route: ['o'], vraag: ['Hoe kom je bij punt P(5; 2,5)?', 'Vul elke regel in.'], type: 'stappen',
    velden: [{tpl: 'Vanaf O ga je {} hokjes naar rechts', ans: [5]}, {tpl: 'Daarna ga je {} hokjes omhoog', ans: [2.5]},
             {lab: 'Is P een roosterpunt?', soort: 'keuze', opties: KEUZE.concat(['ja', 'nee']), ans: 2}],
    hint: ['Het eerste getal: zoveel hokjes naar rechts.', 'Het tweede getal: zoveel hokjes omhoog.', 'Een roosterpunt heeft alleen hele getallen.'],
@@ -1421,7 +1514,7 @@ SECTIES.push(
   {id: 'kB4', nr: '4', deel: '', ctx: 'kbLijn', dom: KDB, route: ['o', 'd'], vraag: ['Lijn AB en lijn CD snijden elkaar.'], type: 'stappen', eind: 'WI/K/6.1 (KB) · het snijpunt van twee lijnen · kerndoel 13',
    delen: [{letter: 'a', bij: 0, vraag: ['Schrijf de coördinaten van A en D op.']}, {letter: 'b', bij: 2, vraag: ['De lijnen snijden elkaar in punt S.', 'Schrijf de coördinaten van S op.']}],
    velden: [{tpl: 'A({}, {})', ans: [1, 1]}, {tpl: 'D({}, {})', ans: [7, 2]}, {tpl: 'S({}, {})', ans: [5, 3]}],
-   hint: ['Eerst opzij, dan omhoog.', 'Het snijpunt is het punt waar de twee lijnen elkaar kruisen.', 'Ga vanaf het snijpunt recht naar beneden en recht naar links.'],
+   hint: ['Denk aan de glazenwasser: eerst opzij naar het goede raam, dan pas omhoog.', 'Het snijpunt is het punt waar de twee lijnen elkaar kruisen.', 'Ga vanaf het snijpunt recht naar beneden en recht naar links.'],
    uitleg: ['a: A(1, 1) en D(7, 2).', 'b: de lijnen kruisen elkaar in S(5, 3).']},
 
   {id: 'kB5', nr: '5', deel: '', ctx: 'leeg', dom: KDB, route: ['o', 'd'], vraag: ['Teken de punten P(0, 1), Q(2, 2), R(4, 3) en S(6, 4).', 'Klik ze in deze volgorde aan.', 'De app tekent een lijn door de punten.'], type: 'grafiek',
@@ -1447,7 +1540,7 @@ SECTIES.push(
 
   {id: 'kBL', nr: 'L', deel: '', ctx: 'leeg', dom: KDB, route: ['o', 'd', 'u'], vraag: ['Leerdoel: je kunt punten tekenen, ook met kommagetallen.', '', 'Teken de punten A(2, 3), B(0, 1), C(4,5; 2) en D(5, 0).'], type: 'grafiek',
    g: R(6, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[2, 3], [0, 1], [4.5, 2], [5, 0]], namen: ['A', 'B', 'C', 'D'], min: 4, geenLijn: true,
-   hint: ['Begin bij O. Eerst naar rechts, dan omhoog.', 'C ligt tussen 4 en 5 in.'],
+   hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'C ligt tussen 4 en 5 in.'],
    uitleg: ['A(2, 3), B(0, 1), C(4,5; 2) en D(5, 0).']}
  ]},
 
@@ -1642,9 +1735,9 @@ SECTIES.push(
    uitleg: ['a: gemiddeld is een kind van 2 jaar 85 cm. Mo is langer dan gemiddeld.', 'b: 115 − 105 = 10 cm.']},
 
   {id: 'kEU1', nr: 'U1', deel: '', ctx: 'kePark', dom: KDE, route: ['u'], vraag: ['Vergelijk de garage en het plein.'], type: 'stappen', eind: 'WI/K/3.4 (KB) · een grafiek en een tarief vergelijken · kerndoel 14',
-   delen: [{letter: 'a', bij: 0, vraag: ['Fatima parkeert 40 minuten.', 'Hoeveel betaalt ze in de garage? En op het plein?']},
-           {letter: 'b', bij: 2, vraag: ['Waar parkeert ze 40 minuten het goedkoopst?']}, {letter: 'c', bij: 3, vraag: ['Hoeveel betaalt ze voor 30 minuten in de garage? En op het plein?']}],
-   velden: [{tpl: 'Garage: € {}', ans: [5]}, {tpl: 'Plein: 40 × 0,10 = € {}', ans: [4]},
+   delen: [{letter: 'a', bij: 0, vraag: ['Fatima parkeert 40 minuten. Wat betaalt ze in de garage en op het plein?']},
+           {letter: 'b', bij: 1, vraag: ['Waar parkeert ze 40 minuten het goedkoopst?']}, {letter: 'c', bij: 2, vraag: ['Wat betaalt ze voor 30 minuten in de garage en op het plein?']}],
+   velden: [{tpl: 'Garage: € {}    Plein: 40 × 0,10 = € {}', ans: [5, 4]},
             {lab: 'Antwoord:', soort: 'keuze', opties: KEUZE.concat(['in de garage', 'op het plein']), ans: 2},
             {tpl: 'Garage: € {} en plein: € {}', ans: [2.5, 3]}],
    hint: ['Lees in de grafiek af bij 40 minuten.', '40 minuten is meer dan een half uur. Je betaalt dus 2 keer € 2,50.', 'Op het plein: 30 × 0,10.'],
@@ -1678,6 +1771,10 @@ Object.assign(CTX, {
   ktA: {intro: [], graf: graf(R(7, 5, {oorsprong: 'O'}), {letters: [[2, 3.5, 'A'], [5, 1, 'B']]})},
   ktLijn: {intro: ['Lijn AB en lijn CD snijden elkaar in punt S.'], graf: graf(R(7, 6, {oorsprong: 'O'}), {vormen: [{pts: [[0, 1], [6, 4]], dicht: false}, {pts: [[0, 5], [6, 2]], dicht: false}],
     letters: [[0, 1, 'A', 9, 14], [6, 4, 'B'], [0, 5, 'C', 9, -8], [6, 2, 'D']]})},
+  ktRooster: {intro: [], graf: graf(R(6, 4, {oorsprong: 'O'}), {letters: [[4, 2.5, 'A'], [4, 2, 'B'], [0, 3, 'C', 9, -6]]})},
+  ktHor: {intro: [], graf: graf(R(4, 3, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), {letters: [[0, 1.5, 'A', 9, -6], [1.5, 0, 'B', 6, -10], [1.5, 1.5, 'C']]})},
+  ktRecht: {intro: ['ABCD is een rechthoek.'], graf: graf(R(7, 5, {oorsprong: 'O'}), {vormen: [{pts: [[1, 1], [6, 1], [6, 4]], dicht: false}], letters: [[1, 1, 'A', -20, 20], [6, 1, 'B'], [6, 4, 'C']]})},
+  ktMeting: {intro: ['Je hebt deze metingen gedaan.'], links: () => statTabel(['tijd in uren', 'aantal bezoekers'], [0, 1, 2, 3, 4, 5], [10, 35, 60, 90, 75, 40])},
   ktTemp: {intro: ['De grafiek laat de temperatuur op een dag zien.'], graf: graf(TEMP([0, 24], [0, 22], {xs: 2, ys: 2}), {lijnen: [lijn(KT_TEMP)]})},
   ktTab: {intro: ['Een drone vliegt boven een veld.', 'In de tabel staat hoe hoog de drone is.']},
   ktKleur: {intro: ['De grafiek laat de hoogte van een vlieger zien.']},
@@ -1685,20 +1782,20 @@ Object.assign(CTX, {
 });
 TOETS_BRON.push(
   {id: 'kt1', nr: '1', deel: '', ctx: 'ktA', dom: KT, niveau: ['k'], vraag: ['Schrijf de coördinaten van A en B op.'], type: 'stappen', velden: [{tpl: 'A({}; {})', ans: [2, 3.5]}, {tpl: 'B({}, {})', ans: [5, 1]}], hint: [], uitleg: ['A(2; 3,5) en B(5, 1).']},
-  {id: 'kt2', nr: '2', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['Welk punt is geen roosterpunt?'], type: 'mk', opties: ['(4; 2,5)', '(4, 2)', '(0, 3)'], ans: 0, hint: [], uitleg: ['Een roosterpunt heeft alleen hele getallen.', '2,5 is geen heel getal.']},
-  {id: 'kt3', nr: '3', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['Welk punt ligt op de horizontale as?'], type: 'mk', opties: ['(0; 1,5)', '(1,5; 0)', '(1,5; 1,5)'], ans: 1, hint: [], uitleg: ['Op de horizontale as is de tweede coördinaat 0.', 'Dat is (1,5; 0).']},
+  {id: 'kt2', nr: '2', deel: '', ctx: 'ktRooster', dom: KT, niveau: ['k'], vraag: ['Welk punt is geen roosterpunt?'], type: 'mk', opties: ['A(4; 2,5)', 'B(4, 2)', 'C(0, 3)'], ans: 0, hint: [], uitleg: ['Een roosterpunt heeft alleen hele getallen.', '2,5 is geen heel getal.']},
+  {id: 'kt3', nr: '3', deel: '', ctx: 'ktHor', dom: KT, niveau: ['k'], vraag: ['Welk punt ligt op de horizontale as?'], type: 'mk', opties: ['A(0; 1,5)', 'B(1,5; 0)', 'C(1,5; 1,5)'], ans: 1, hint: [], uitleg: ['Op de horizontale as is de tweede coördinaat 0.', 'Dat is (1,5; 0).']},
   {id: 'kt4', nr: '4', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['Teken de punten A(3, 1), B(0, 4) en C(4,5; 3).'], type: 'grafiek', g: R(6, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[3, 1], [0, 4], [4.5, 3]], namen: ['A', 'B', 'C'], min: 3, geenLijn: true, hint: [], uitleg: ['A: 3 naar rechts en 1 omhoog.', 'B(0, 4) ligt op de verticale as.', 'C: 4,5 naar rechts en 3 omhoog.']},
   {id: 'kt5', nr: '5', deel: '', ctx: 'ktLijn', dom: KT, niveau: ['k'], vraag: ['Schrijf de coördinaten van S op.'], type: 'stappen', velden: [{tpl: 'S({}, {})', ans: [4, 3]}], hint: [], uitleg: ['De lijnen kruisen elkaar in S(4, 3).']},
-  {id: 'kt6', nr: '6', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['ABCD is een rechthoek.', 'A(1, 1), B(6, 1) en C(6, 4).', 'Welke coördinaten heeft D?'], type: 'stappen', velden: [{tpl: 'D({}, {})', ans: [1, 4]}], hint: [], uitleg: ['D ligt recht boven A en even hoog als C.', 'D(1, 4).']},
+  {id: 'kt6', nr: '6', deel: '', ctx: 'ktRecht', dom: KT, niveau: ['k'], vraag: ['Hoekpunt D ontbreekt nog.', 'Welke coördinaten heeft D?'], type: 'stappen', velden: [{tpl: 'D({}, {})', ans: [1, 4]}], hint: [], uitleg: ['D ligt recht boven A en even hoog als C.', 'D(1, 4).']},
   {id: 'kt7', nr: '7', deel: '', ctx: 'ktTemp', dom: KT, niveau: ['k'], vraag: ['Hoe warm was het om 12 uur?'], type: 'stappen', velden: [{tpl: 'Om 12 uur was het {} °C', ans: [18]}], hint: [], uitleg: ['Zoek 12 op de horizontale as. Ga omhoog en dan naar links.', 'Om 12 uur was het 18 °C.']},
   {id: 'kt8', nr: '8', deel: '', ctx: 'ktTemp', dom: KT, niveau: ['k'], vraag: ['Op welke twee tijden was het 10 °C?', 'Vul de vroegste tijd eerst in.'], type: 'stappen', velden: [{tpl: 'Om {} uur en om {} uur', ans: [8, 24]}], hint: [], uitleg: ['Zoek 10 op de verticale as. Ga naar rechts.', 'Je raakt de grafiek bij 8 uur en bij 24 uur.']},
   {id: 'kt9', nr: '9', deel: '', ctx: 'ktTemp', dom: KT, niveau: ['k'], vraag: ['Tussen welke tijden stijgt de temperatuur het snelst?'], type: 'mk', opties: ['van 4 tot 8 uur', 'van 8 tot 12 uur', 'van 12 tot 16 uur'], ans: 1, hint: [], uitleg: ['Van 4 tot 8 uur: 6 graden erbij.', 'Van 8 tot 12 uur: 8 graden erbij.', 'Van 12 tot 16 uur: 2 graden erbij.', 'Van 8 tot 12 uur stijgt het het snelst.']},
   {id: 'kt10', nr: '10', deel: '', ctx: 'ktTab', dom: KT, niveau: ['k'], vraag: ['Teken de grafiek bij de tabel.'], type: 'grafiek', g: {x: [0, 5], y: [0, 7], xs: 1, ys: 1, lx: 'tijd in minuten', ly: 'hoogte in m'}, bron: [Object.assign({nr: '', deel: ''}, T_KTOETS)], pts: ptsVan(T_KTOETS), min: 6, volgorde: true, glad: true, hint: [], uitleg: ['De punten zijn (0, 2), (1, 3), (2, 5), (3, 6), (4, 4) en (5, 3).']},
   {id: 'kt11', nr: '11', deel: '', ctx: 'ktKleur', dom: KT, niveau: ['k'], vraag: ['Kleur het constante stuk blauw.', 'Kleur de dalende stukken rood.'], type: 'kleur', g: {x: [0, 10], y: [0, 7], xs: 1, ys: 1, lx: 'tijd in minuten', ly: 'hoogte in m'}, delen: DELEN_KTOETS, kleuren: ['blauw', 'rood'], ans: {p2: 'blauw', p3: 'rood', p5: 'rood'}, hint: [], uitleg: ['Constant: van 2 tot 4 minuten.', 'Dalend: van 4 tot 6 minuten en van 8 tot 10 minuten.']},
-  {id: 'kt12', nr: '12', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['Je metingen gaan van 0 tot 90.', 'Op de verticale as heb je 10 hokjes.', 'Welke stapgrootte kies je?'], type: 'mk', opties: ['10', '5', '50'], ans: 0, hint: [], uitleg: ['10 hokjes × 10 = 100. Dan past 90 er goed op.', 'Met 5 kom je tot 50. Met 50 wordt de grafiek heel plat.']},
+  {id: 'kt12', nr: '12', deel: '', ctx: 'ktMeting', dom: KT, niveau: ['k'], vraag: ['Je tekent een grafiek bij de tabel.', 'Op de verticale as heb je 10 hokjes.', 'Welke stapgrootte kies je?'], type: 'mk', opties: ['10', '5', '50'], ans: 0, hint: [], uitleg: ['10 hokjes × 10 = 100. Dan past 90 er goed op.', 'Met 5 kom je tot 50. Met 50 wordt de grafiek heel plat.']},
   {id: 'kt13', nr: '13', deel: '', ctx: 'ktBaby', dom: KT, niveau: ['k'], vraag: ['Welke stapgrootte is er op de assen gebruikt?'], type: 'stappen', velden: [{tpl: 'Horizontaal: {} maand', ans: [1]}, {tpl: 'Verticaal: {} cm', ans: [2]}], hint: [], uitleg: ['Horizontaal: 0, 1, 2, … Dat is 1 maand.', 'Verticaal: 50, 52, 54, … Dat is 2 cm.']},
   {id: 'kt14', nr: '14', deel: '', ctx: 'ktBaby', dom: KT, niveau: ['k'], vraag: ['Hoe lang was de baby na 3 maanden?'], type: 'stappen', velden: [{tpl: '{} cm', ans: [60]}], hint: [], uitleg: ['Zoek 3 op de horizontale as. Ga omhoog en dan naar links.', 'Na 3 maanden was de baby 60 cm.']},
-  {id: 'kt15', nr: '15', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['Een kind heeft een groeispurt.', 'Hoe ziet de groeigrafiek er dan uit?'], type: 'mk', opties: ['steiler dan ervoor', 'minder steil dan ervoor', 'vlak'], ans: 0, hint: [], uitleg: ['Bij een groeispurt groeit een kind sneller.', 'De grafiek wordt dan steiler.']}
+  {id: 'kt15', nr: '15', deel: '', ctx: 'keLida2', dom: KT, niveau: ['k'], vraag: ['Lida had van 10 tot 13 jaar een groeispurt.', 'Hoe ziet de groeigrafiek er dan uit?'], type: 'mk', opties: ['steiler dan ervoor', 'minder steil dan ervoor', 'vlak'], ans: 0, hint: [], uitleg: ['Bij een groeispurt groeit een kind sneller.', 'De grafiek wordt dan steiler.']}
 );
 
 
@@ -1708,7 +1805,7 @@ const EINDTERM = {
   s1: 'WI/K/6.1 · coördinaten aflezen · kerndoel 13', s2: 'WI/K/6.1 · punten tekenen met coördinaten · kerndoel 13',
   s3: 'WI/K/4.3 · grafieken aflezen · kerndoel 12', s4: 'WI/K/4.3 · een grafiek tekenen bij een tabel · kerndoel 12',
   s5: 'WI/K/4.3 · assen, stapgrootte en zaagtand · kerndoel 12',
-  k1: 'WI/K/6.1 (KB) · coördinaten aflezen, ook met kommagetallen · kerndoel 13', k2: 'WI/K/6.1 (KB) · punten en lijnen tekenen in een assenstelsel · kerndoel 13',
+  k1: 'WI/K/6.1 (KB) · coördinaten aflezen · kerndoel 13', k2: 'WI/K/6.1 (KB) · punten en lijnen tekenen, ook met kommagetallen · kerndoel 13',
   k3: 'WI/K/4.3 (KB) · grafieken aflezen en beschrijven, ook niet-lineair · kerndoel 12', k4: 'WI/K/4.3 (KB) · een grafiek tekenen bij een tabel · kerndoel 12',
   k5: 'WI/K/4.6 (KB) · grafieken uit het dagelijks leven lezen · kerndoel 12'
 };
@@ -1794,7 +1891,7 @@ function render(){
   <header>
     <h1>1BB/1KB H4 Grafieken</h1>
     <nav class="tabs" aria-label="Paragrafen">${SECTIES.map(s => `<button class="tab ${s.toets ? 'toets' : ''} ${s.id === sec.id ? 'actief' : ''}" data-sec="${s.id}">${esc(s.titel)}</button>`).join('')}</nav>
-    <div class="kop-rechts"><button class="knop-klein rm-knop" id="rmOpen" aria-pressed="${!$('#rm').hidden}">🧮 Rekenmachine</button><span class="naam">${esc(S.naam)}</span>${S.code ? `<button class="knop-klein" id="codeKnop" style="background:rgba(255,255,255,.15)" title="Jouw code om later verder te gaan">Code: ${esc(S.code)}</button><span id="wolk" style="font-size:12px;opacity:.85">${esc(wolkStatus)}</span>` : ''}<button class="knop-klein" id="naarEind">Afronden</button></div>
+    <div class="kop-rechts"><button class="knop-klein rm-knop" id="rmOpen" aria-pressed="${!$('#rm').hidden}" title="Rekenmachine">🧮<span class="rm-tekst"> Rekenmachine</span></button><span class="naam">${esc(S.naam)}</span>${S.code ? `<button class="knop-klein" id="codeKnop" style="background:rgba(255,255,255,.15)" title="Jouw code om later verder te gaan">Code: ${esc(S.code)}</button><span id="wolk" style="font-size:12px;opacity:.85">${esc(wolkStatus)}</span>` : ''}<button class="knop-klein" id="naarEind">Afronden</button></div>
   </header>
   <div>
     <div class="strook" id="strook">${sec.items.map(i => {
@@ -3668,32 +3765,41 @@ const aTekst = (x, y, t, kl, extra) => `<text x="${x}" y="${y}" font-size="19" f
 const aStippel = (x1, y1, x2, y2, kl) => aLijn(x1, y1, x2, y2, kl, 'stroke-dasharray="9 7" stroke-width="3.5"');
 const aRing = (x, y, kl) => `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="${kl}" stroke-width="4"/>`;
 const CY = '#1F9BB0', RZ = '#E924D5', PS = '#5E0696';
+/* de glazenwasser: eerst de ladder neerzetten bij het goede raam (opzij), dan pas omhoog klimmen */
+const LADDER = '#B07A00';
+const aLadder = (x, yOnder, yBoven, extra) => { let r = ''; for (let y = yOnder - 12; y > yBoven + 4; y -= 15) r += `<line x1="${x - 9}" y1="${y}" x2="${x + 9}" y2="${y}" stroke="${LADDER}" stroke-width="3"/>`;
+  return `<g ${extra || ''}><line x1="${x - 9}" y1="${yOnder}" x2="${x - 9}" y2="${yBoven}" stroke="${LADDER}" stroke-width="4" stroke-linecap="round"/><line x1="${x + 9}" y1="${yOnder}" x2="${x + 9}" y2="${yBoven}" stroke="${LADDER}" stroke-width="4" stroke-linecap="round"/>${r}</g>`; };
+const aMan = (x, yVoet, extra) => `<g ${extra || ''} stroke="${PS}" stroke-width="3.5" stroke-linecap="round" fill="none"><circle cx="${x}" cy="${yVoet - 38}" r="7" fill="#FFD9B8"/><line x1="${x}" y1="${yVoet - 31}" x2="${x}" y2="${yVoet - 14}"/><line x1="${x}" y1="${yVoet - 14}" x2="${x - 7}" y2="${yVoet}"/><line x1="${x}" y1="${yVoet - 14}" x2="${x + 7}" y2="${yVoet}"/><line x1="${x}" y1="${yVoet - 26}" x2="${x + 11}" y2="${yVoet - 32}"/><line x1="${x}" y1="${yVoet - 26}" x2="${x - 10}" y2="${yVoet - 20}"/><rect x="${x + 9}" y="${yVoet - 40}" width="10" height="5" fill="${CY}" stroke="none"/></g>`;
+const aRaam = (x, y, kl) => `<g><rect x="${x - 15}" y="${y - 13}" width="30" height="26" rx="3" fill="${kl === 'grijs' ? '#eee' : '#DDFBFF'}" stroke="${kl === 'grijs' ? '#bbb' : CY}" stroke-width="3"/><line x1="${x}" y1="${y - 13}" x2="${x}" y2="${y + 13}" stroke="${kl === 'grijs' ? '#bbb' : CY}" stroke-width="2"/><line x1="${x - 15}" y1="${y}" x2="${x + 15}" y2="${y}" stroke="${kl === 'grijs' ? '#bbb' : CY}" stroke-width="2"/></g>`;
+
 
 /* § 4.1: assenstelsel en coördinaten */
 function stappenCoord(){ return [
-  {pose: 'vraag',   zinnen: ['Dit is een assenstelsel.', 'Er is een liggende lijn en een staande lijn.', 'Langs de lijnen staan getallen.']},
-  {pose: 'denken',  zinnen: ['De liggende lijn is de horizontale as.', 'De staande lijn is de verticale as.']},
-  {pose: 'blij',    zinnen: ['We zoeken de plek van punt P.', 'Begin bij 0.', 'Ga eerst 4 hokjes naar rechts, langs de horizontale as.']},
-  {pose: 'denken',  zinnen: ['Ga daarna 3 hokjes omhoog.', 'Daar ligt punt P.']},
-  {pose: 'juichen', zinnen: ['De coördinaten van P zijn (4, 3).', 'Onthoud: eerst opzij, dan omhoog.', 'Het eerste getal hoort bij de horizontale as.', 'Let op: (3, 4) is een ander punt.']}]; }
-function veldCoord(){ return `<div class="an" id="an"><div class="an-som">Waar ligt punt P?</div>${anSvg({x: [0, 6], y: [0, 5], xs: 1, ys: 1, lx: '', ly: ''}, {}, (X, Y) =>
-  `<g class="t1">${aLijn(X(0), Y(0), X(6) + 10, Y(0), RZ)}${aLijn(X(0), Y(0), X(0), Y(5) - 10, CY)}${aTekst(X(3.2), Y(0) - 12, 'horizontale as', RZ)}${aTekst(X(0) + 12, Y(4.6), 'verticale as', CY)}</g>
-   <g class="t2">${aPijl(X(0), Y(0), X(4), Y(0), RZ)}${aTekst(X(1.6), Y(0) + 42, '4 opzij', RZ)}</g>
-   <g class="t3">${aPijl(X(4), Y(0), X(4), Y(3), PS)}${aTekst(X(4) + 10, Y(1.5), '3 omhoog', PS)}${aStip(X(4), Y(3), PS)}${aTekst(X(4) + 12, Y(3) - 8, 'P', PS)}</g>
-   <g class="t4">${aTekst(X(4) + 12, Y(3) + 24, '(4, 3)', RZ)}${aStip(X(3), Y(4), '#bbb', 6)}${aTekst(X(3) - 70, Y(4) - 10, '(3, 4)', '#999')}</g>`)}</div>`; }
+  {pose: 'vraag',   zinnen: ['Dit is een assenstelsel.', 'De liggende lijn is de horizontale as. Dat is de grond.', 'De staande lijn is de verticale as.', 'Een glazenwasser moet raam P lappen.']},
+  {pose: 'denken',  zinnen: ['De glazenwasser begint bij 0.', 'Hij heeft een ladder bij zich.']},
+  {pose: 'blij',    zinnen: ['Eerst loopt hij over de grond naar rechts.', 'Hij telt 4 hokjes.', 'Onder het goede raam zet hij zijn ladder neer.']},
+  {pose: 'denken',  zinnen: ['Nu pas klimt hij omhoog.', 'Hij klimt 3 hokjes. Daar is raam P.', 'De coördinaten van P zijn (4, 3).', 'Zet coördinaten altijd tussen haakjes.', 'Zonder haakjes is 4,3 gewoon een kommagetal.']},
+  {pose: 'juichen', zinnen: ['Onthoud: eerst opzij, dan omhoog.', 'Het eerste getal: zo ver loop je over de grond.', 'Het tweede getal: zo hoog klim je.', 'Klimt hij eerst omhoog? Dan staat zijn ladder nergens tegen en valt hij om.', 'Schrijf de getallen tussen haakjes: (4, 3).']}]; }
+function veldCoord(){ return `<div class="an" id="an"><div class="an-som">Welk raam is P?</div>${anSvg({x: [0, 6], y: [0, 5], xs: 1, ys: 1, lx: '', ly: ''}, {}, (X, Y) =>
+  `${aRaam(X(4), Y(3))}${aTekst(X(4) + 20, Y(3) - 12, 'P', PS)}
+   <g class="t1 w2">${aMan(X(0) + 12, Y(0) - 3)}</g>
+   <g class="t2">${aPijl(X(0), Y(0), X(4), Y(0), RZ)}${aTekst(X(1.3), Y(0) + 42, '4 opzij', RZ)}${aLadder(X(4), Y(0), Y(3.4))}</g>
+   <g class="t2 w3">${aMan(X(4) - 26, Y(0) - 3)}</g>
+   <g class="t3">${aPijl(X(4) + 26, Y(0) - 4, X(4) + 26, Y(3) + 12, PS)}${aTekst(X(4) + 36, Y(1.5), '3 omhoog', PS)}${aMan(X(4), Y(2.5))}${aTekst(X(4) + 30, Y(3) + 26, '(4, 3)', RZ)}</g>
+   <g class="t4">${aLadder(X(1), Y(0), Y(3), `transform="rotate(28 ${X(1)} ${Y(0)})" opacity=".55"`)}${aTekst(X(0) + 10, Y(4.6), 'eerst omhoog? Hij valt!', '#C0392B')}</g>`)}</div>`; }
 
 /* § 4.2: de oorsprong en punten tekenen */
 function stappenOorsprong(){ return [
   {pose: 'vraag',   zinnen: ['De assen snijden elkaar in één punt.', 'Dat punt heet de oorsprong.', 'Je schrijft er de letter O bij.', 'De coördinaten van O zijn (0, 0).']},
   {pose: 'denken',  zinnen: ['Punt P ligt op de verticale as.', 'Je gaat 0 hokjes opzij en 2 omhoog.', 'Dus P(0, 2).']},
   {pose: 'blij',    zinnen: ['Punt Q ligt op de horizontale as.', 'Je gaat 5 hokjes opzij en 0 omhoog.', 'Dus Q(5, 0).']},
-  {pose: 'denken',  zinnen: ['Nu teken je punt A(3, 4).', 'Begin bij O. Ga 3 hokjes naar rechts.', 'Ga dan 4 hokjes omhoog.', 'Zet daar een stip en de letter A.']},
-  {pose: 'juichen', zinnen: ['Onthoud: op de verticale as is het eerste getal 0.', 'Op de horizontale as is het tweede getal 0.', 'Tekenen: begin bij O. Eerst naar rechts, dan omhoog.']}]; }
+  {pose: 'denken',  zinnen: ['Nu teken je punt A(3, 4).', 'Denk aan de glazenwasser.', 'Begin bij O. Loop 3 hokjes naar rechts en zet daar de ladder.', 'Klim dan 4 hokjes omhoog. Zet daar een stip en de letter A.']},
+  {pose: 'juichen', zinnen: ['Onthoud: op de verticale as is het eerste getal 0.', 'Op de horizontale as is het tweede getal 0.', 'Tekenen: begin bij O.', 'Eerst de ladder neerzetten: naar rechts. Dan pas klimmen: omhoog.']}]; }
 function veldOorsprong(){ return `<div class="an" id="an"><div class="an-som">De oorsprong O(0, 0)</div>${anSvg({x: [0, 6], y: [0, 5], xs: 1, ys: 1, lx: '', ly: '', oorsprong: 'O'}, {}, (X, Y) =>
   `${aRing(X(0), Y(0), RZ)}
    <g class="t1">${aStip(X(0), Y(2), CY)}${aTekst(X(0) + 14, Y(2) - 8, 'P(0, 2)', CY)}</g>
    <g class="t2">${aStip(X(5), Y(0), CY)}${aTekst(X(5) - 30, Y(0) - 16, 'Q(5, 0)', CY)}</g>
-   <g class="t3">${aPijl(X(0), Y(0), X(3), Y(0), RZ)}${aPijl(X(3), Y(0), X(3), Y(4), PS)}${aStip(X(3), Y(4), PS)}${aTekst(X(3) + 12, Y(4) - 8, 'A(3, 4)', PS)}</g>`)}</div>`; }
+   <g class="t3">${aPijl(X(0), Y(0), X(3), Y(0), RZ)}${aLadder(X(3), Y(0), Y(4.3))}${aMan(X(3), Y(3.4))}${aStip(X(3), Y(4), PS)}${aTekst(X(3) + 12, Y(4) - 8, 'A(3, 4)', PS)}</g>`)}</div>`; }
 
 /* § 4.3: een grafiek aflezen */
 const AF_K = [[0, 8], [2, 10], [4, 13], [6, 17], [8, 20], [10, 22], [12, 26]];
@@ -3745,12 +3851,12 @@ function stappenRooster(){ return [
   {pose: 'vraag',   zinnen: ['Dit is een assenstelsel met een rooster.', 'Bij het snijpunt van de assen staat de letter O.', 'O is de oorsprong: O(0, 0).']},
   {pose: 'denken',  zinnen: ['Punt A ligt op een kruispunt van twee roosterlijnen.', 'A(2, 3) heeft alleen hele getallen.', 'Zo’n punt heet een roosterpunt.']},
   {pose: 'blij',    zinnen: ['Punt B ligt tussen twee roosterlijnen in.', 'Ga 4 en een half hokje naar rechts.', 'Dat is 4,5.']},
-  {pose: 'denken',  zinnen: ['Ga daarna 1 hokje omhoog.', 'B is geen roosterpunt.', 'Je schrijft B(4,5; 1).']},
-  {pose: 'juichen', zinnen: ['Onthoud: staat er een kommagetal in?', 'Zet dan een puntkomma tussen de coördinaten.', 'Een punt op de horizontale as heeft als tweede coördinaat 0.', 'Een punt op de verticale as heeft als eerste coördinaat 0.']}]; }
+  {pose: 'denken',  zinnen: ['Dan pas klimt hij 1 hokje omhoog.', 'B is geen roosterpunt.', 'Je schrijft B(4,5; 1).', 'De haakjes laten zien dat het coördinaten zijn.']},
+  {pose: 'juichen', zinnen: ['Onthoud: coördinaten staan altijd tussen haakjes.', 'Staat er een kommagetal in? Zet dan een puntkomma tussen de coördinaten.', 'Een punt op de horizontale as heeft als tweede coördinaat 0.', 'Een punt op de verticale as heeft als eerste coördinaat 0.']}]; }
 function veldRooster(){ return `<div class="an" id="an"><div class="an-som">Roosterpunt of niet?</div>${anSvg({x: [0, 6], y: [0, 4], xs: 1, ys: 1, lx: '', ly: '', oorsprong: 'O'}, {}, (X, Y) =>
   `<g class="t1">${aStip(X(2), Y(3), PS)}${aTekst(X(2) + 12, Y(3) - 8, 'A(2, 3)', PS)}${aRing(X(2), Y(3), RZ)}</g>
    <g class="t2">${aPijl(X(0), Y(0), X(4.5), Y(0), RZ)}${aTekst(X(1.6), Y(0) + 42, '4,5 opzij', RZ)}</g>
-   <g class="t3">${aPijl(X(4.5), Y(0), X(4.5), Y(1), CY)}${aStip(X(4.5), Y(1), PS)}${aTekst(X(4.5) - 40, Y(1) - 16, 'B(4,5; 1)', RZ)}</g>
+   <g class="t3">${aLadder(X(4.5), Y(0), Y(1.4))}${aMan(X(4.5) - 26, Y(0) - 3)}${aPijl(X(4.5) + 24, Y(0), X(4.5) + 24, Y(1), CY)}${aStip(X(4.5), Y(1), PS)}${aTekst(X(4.5) - 40, Y(1) - 16, 'B(4,5; 1)', RZ)}</g>
    <g class="t4">${aStip(X(3), Y(0), CY, 7)}${aTekst(X(3) - 22, Y(0) - 14, '(3, 0)', CY)}${aStip(X(0), Y(2), CY, 7)}${aTekst(X(0) + 12, Y(2) + 6, '(0, 2)', CY)}</g>`)}</div>`; }
 
 /* Kader § 4.5: een groeigrafiek lezen */
@@ -3761,9 +3867,9 @@ function stappenGroei(){ return [
   {pose: 'blij',    zinnen: ['De roze lijn is het gemiddelde.', 'Zoek 3 jaar op de horizontale as.', 'Ga recht omhoog naar de roze lijn.']},
   {pose: 'denken',  zinnen: ['Ga dan recht naar links.', 'Je leest 95 cm af.', 'Een kind van 3 jaar is gemiddeld 95 cm.']},
   {pose: 'juichen', zinnen: ['Onthoud: een steil stuk betekent snel groeien.', 'Een minder steil stuk betekent langzamer groeien.', 'Een vlak stuk: het kind groeit niet meer.']}]; }
-function veldGroei(){ return `<div class="an" id="an"><div class="an-som">Hoe lang is een kind van 3 jaar?</div>${anSvg({x: [0, 6], y: [60, 130], xs: 1, ys: 5, labY: 10, zaagY: true, lx: 'leeftijd in jaren', ly: 'lengte in cm'}, {lijnen: [{pts: GR_GEM.map(p => [p[0], p[1] + 10]), glad: true, kleur: CY}, {pts: GR_GEM, glad: true, kleur: RZ}, {pts: GR_GEM.map(p => [p[0], p[1] - 10]), glad: true, kleur: CY}]}, (X, Y) =>
-  `<g class="t1">${aRing(X(0), Y(60) - 10, RZ)}</g>
-   <g class="t2">${aStippel(X(3), Y(60), X(3), Y(95), PS)}${aStip(X(3), Y(95), PS)}</g>
+function veldGroei(){ return `<div class="an" id="an"><div class="an-som">Hoe lang is een kind van 3 jaar?</div>${anSvg({x: [0, 6], y: [50, 130], xs: 1, ys: 5, labY: 10, zaagY: true, lx: 'leeftijd in jaren', ly: 'lengte in cm'}, {lijnen: [{pts: GR_GEM.map(p => [p[0], p[1] + 10]), glad: true, kleur: CY}, {pts: GR_GEM, glad: true, kleur: RZ}, {pts: GR_GEM.map(p => [p[0], p[1] - 10]), glad: true, kleur: CY}]}, (X, Y) =>
+  `<g class="t1">${aRing(X(0), Y(50) - 12, RZ)}</g>
+   <g class="t2">${aStippel(X(3), Y(50), X(3), Y(95), PS)}${aStip(X(3), Y(95), PS)}</g>
    <g class="t3">${aStippel(X(3), Y(95), X(0), Y(95), PS)}${aTekst(X(0) + 10, Y(95) - 10, '95 cm', RZ)}</g>
    <g class="t4">${aTekst(X(1.3), Y(102), 'snel', PS)}${aTekst(X(4.2), Y(126), 'langzamer', PS)}</g>`)}</div>`; }
 
