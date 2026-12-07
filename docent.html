@@ -648,6 +648,48 @@ function toonAlles(code){
 window.toonAlles = toonAlles;
 })();
 
+/* =========================================================
+   HULP NODIG: een leerling loopt vast (6 keer fout, of 2 opdrachten
+   in één level niet gelukt, ook niet met hulp). De app zet dat in
+   data.hulpVragen. Hier zie je het bovenaan en bij de naam.
+   ========================================================= */
+const HULP_GEZIEN = 'docent-hulp-gezien';
+const hulpGezien = () => { try { return JSON.parse(localStorage.getItem(HULP_GEZIEN)) || {}; } catch (e) { return {}; } };
+const hulpSleutel = (code, h) => code + '|' + h.id + '|' + h.tijd;
+function openHulp(r){ const g = hulpGezien(); return ((r.data && r.data.hulpVragen) || []).filter(h => !h.opgelost && !g[hulpSleutel(r.code, h)]); }
+const hulpCss = document.createElement('style');
+hulpCss.textContent = `#hulpBanner{background:#FDECF9;border:3px solid #E924D5;border-radius:14px;padding:10px 14px;margin:0 0 14px}
+#hulpBanner h3{margin:0 0 6px;color:#B0128F}
+#hulpBanner .hb-rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}
+.hulp-badge{display:inline-block;margin-left:6px;background:#E924D5;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;white-space:nowrap}`;
+document.head.appendChild(hulpCss);
+const _toonVoortgangH = toonVoortgang;
+toonVoortgang = function(){
+  const r = _toonVoortgangH.apply(this, arguments);
+  try {
+    const lijst = [];
+    document.querySelectorAll('#vRijen tr').forEach(tr => {
+      const cb = tr.querySelector('input[data-code]'); if (!cb) return;
+      const rij = vData.find(x => x.code === cb.dataset.code); if (!rij) return;
+      const open = openHulp(rij); if (!open.length) return;
+      const naam = tr.querySelector('.ov-naam') || tr.children[1];
+      naam.insertAdjacentHTML('afterend', `<span class="hulp-badge" title="Deze leerling loopt vast">🆘 hulp nodig</span>`);
+      open.forEach(h => lijst.push([rij, h]));
+    });
+    let b = document.getElementById('hulpBanner');
+    if (!lijst.length){ if (b) b.remove(); return r; }
+    if (!b){ b = document.createElement('div'); b.id = 'hulpBanner'; const k = document.getElementById('vRijen').closest('.kaart'); (document.querySelector('main') || k.parentElement).prepend(b); }
+    b.innerHTML = `<h3>🆘 Deze leerlingen lopen vast</h3>` + lijst.map(([rij, h], i) => `<div class="hb-rij"><b>${esc(rij.leerling)}</b>${rij.klas ? ' (' + esc(rij.klas) + ')' : ''} · Level ${h.level}${h.titel ? ' ' + esc(h.titel) : ''}, opdracht ${esc(String(h.nr))} · ${esc(h.reden)} · ${new Date(h.tijd).toLocaleTimeString('nl-NL', {hour: '2-digit', minute: '2-digit'})}
+      <button class="licht" data-hov="${esc(rij.code)}">Bekijk</button><button class="licht" data-hok="${i}">Geholpen ✓</button></div>`).join('')
+      + `<div style="font-size:13px;margin-top:4px">Deze lijst ververst elke minuut.</div>`;
+    b.querySelectorAll('[data-hov]').forEach(k => k.onclick = () => toonAlles(k.dataset.hov));
+    b.querySelectorAll('[data-hok]').forEach(k => k.onclick = () => { const [rij, h] = lijst[+k.dataset.hok], g = hulpGezien(); g[hulpSleutel(rij.code, h)] = Date.now(); localStorage.setItem(HULP_GEZIEN, JSON.stringify(g)); toonVoortgang(); });
+  } catch (e) { console.error('Hulp:', e); }
+  return r;
+};
+// elke minuut de voortgang opnieuw ophalen, zodat een nieuwe hulpvraag snel zichtbaar is
+setInterval(() => { try { if (document.visibilityState === 'visible' && typeof db !== 'undefined' && db && !document.querySelector('.ov') && vData.length) laadVoortgang(); } catch (e) {} }, 60000);
+
 </script>
 </body>
 </html>

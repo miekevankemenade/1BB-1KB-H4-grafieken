@@ -148,7 +148,7 @@ main.groot.werk .links:has(.bron-boven) svg.graf{max-height:calc(100vh - 140px);
 @media (max-width:860px){main.groot.werk{grid-template-columns:1fr}main.groot.werk svg.graf{max-height:none}}
 @media (max-width:860px){main.groot{grid-template-columns:1fr}main.groot svg.graf{max-height:none}}
 svg.graf .klik{cursor:crosshair}
-.as-wrap{position:relative;aspect-ratio:560/440;width:min(100%,640px,calc((100vh - 230px) * 560 / 440));width:min(100%,640px,calc((100dvh - 230px) * 560 / 440));container-type:inline-size;flex:none}
+.as-wrap{position:relative;aspect-ratio:560/440;width:min(100%,640px,calc((100vh - 230px) * var(--ar, 1.2727)));width:min(100%,640px,calc((100dvh - 230px) * var(--ar, 1.2727)));container-type:inline-size;flex:none}
 .as-wrap svg.graf{display:block;width:100%;height:100%;max-width:none!important;max-height:none!important}
 input.asvak{position:absolute;width:9.5%;height:6.2%;min-height:0;padding:0 1px;font-size:2.7cqw;font-weight:600;text-align:center;border:2px solid var(--roze);border-radius:6px;background:#fff;color:var(--tekst);font-family:inherit}
 input.asvak:focus{outline:none;box-shadow:0 0 0 3px var(--roze-licht)}
@@ -289,7 +289,7 @@ html body .knop{padding:8px 18px}
 html body .optie{padding-top:7px;padding-bottom:7px}
 html body .feedback{margin-top:8px}
 html body #main .links svg.graf{flex:1 1 0;min-height:120px;max-height:none;width:100%;height:auto}
-html body #main .links .twee-graf svg.graf{min-height:0}
+html body #main .links .twee-graf svg.graf{min-height:0;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);width:auto;max-width:100%;display:block;margin:0 auto}
 html body .an{gap:8px;padding:4px 0;flex:1 1 0;min-height:0;width:min(560px,100%)}
 html body #main .an > svg.graf{flex:1 1 0;min-height:0;width:100%;height:auto}
 html body .an-som{font-size:15pt}
@@ -304,8 +304,8 @@ html body .opdr-nr{display:inline-flex;vertical-align:middle;margin:2px 14px 4px
 html body .lees-balk{display:inline-flex;vertical-align:middle;margin:2px 0 4px}
 html body footer{padding-top:6px;padding-bottom:6px}
 html body #main .graf-stapel{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center}
-html body .as-wrap{width:min(100%,640px,calc((100vh - 200px) * 560 / 440));width:min(100%,640px,calc((100dvh - 200px) * 560 / 440))}
-html body .graf-stapel .as-wrap{width:min(100%,640px,calc((100vh - 300px) * 560 / 440));width:min(100%,640px,calc((100dvh - 300px) * 560 / 440))}
+html body .as-wrap{width:min(100%,640px,calc((100vh - 240px) * var(--ar, 1.2727)));width:min(100%,640px,calc((100dvh - 240px) * var(--ar, 1.2727)))}
+html body .graf-stapel .as-wrap{width:min(100%,640px,calc((100vh - 345px) * var(--ar, 1.2727)));width:min(100%,640px,calc((100dvh - 345px) * var(--ar, 1.2727)))}
 html body #main .as-wrap svg.graf{flex:none;min-height:0;height:100%}
 html body .stap.formulestap input.inv{width:72px}
 html body .twee-graf.drie{grid-template-columns:repeat(3,1fr)!important}
@@ -337,6 +337,9 @@ html body .lees{padding:2px 8px;font-size:13px}
 html body .pp-deel{padding-top:3px}
 html body .stappen{gap:2px}
 }
+/* tabellen helemaal zichtbaar: links meer ruimte, tabel compacter */
+@media (min-width:861px){html body #main,html body #main.groot,html body #main.groot.werk{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}html body table.vt td{min-width:46px;padding:5px 8px}html body .an table.vt{font-size:12pt}html body .twee-graf.drie{grid-template-columns:repeat(3,1fr)!important}html body .graf-stapel .as-wrap{width:min(100%,640px,calc((100vh - 345px) * var(--ar, 1.2727)));width:min(100%,640px,calc((100dvh - 345px) * var(--ar, 1.2727)))}}
+@media (min-width:861px) and (max-width:1320px){html body #main,html body #main.groot,html body #main.groot.werk{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
 /* glazenwasser: oude stappen verdwijnen */
 .an.s2 .w2,.an.s3 .w3,.an.s4 .w4{opacity:0!important}
 @media (max-width:520px){.an table.vt th{white-space:normal;max-width:84px;font-size:10pt}.an table.vt td{min-width:0;padding:4px 5px}.kop-rechts{flex-wrap:wrap;gap:6px;margin-left:0}.kop-rechts .knop-klein{padding:5px 10px;font-size:13px}}
@@ -539,8 +542,12 @@ function gladPad(P, X, Y, dicht){
 }
 const rechtPad = (P, X, Y, dicht) => 'M' + P.map(p => X(p[0]) + ',' + Y(p[1])).join(' L') + (dicht ? ' Z' : '');
 function maakGrafiek(cfg, opties = {}){
-  const W = 560, H = 440, m = {l: 54, r: 40, t: 30, b: 50};
+  const m = {l: 54, r: 40, t: 30, b: 50};
   const [x0, x1] = cfg.x, [y0, y1] = cfg.y;
+  // vierkante hokjes: de maat van een hokje is horizontaal en verticaal gelijk
+  const nX = Math.max(1, Math.round((x1 - x0) / (cfg.gridX || cfg.xs))), nY = Math.max(1, Math.round((y1 - y0) / (cfg.gridY || cfg.ys)));
+  const hok = cfg.vrijeHokjes ? 0 : Math.min((560 - m.l - m.r) / nX, (440 - m.t - m.b) / nY);
+  const W = hok ? (m.l + m.r + nX * hok) : 560, H = hok ? (m.t + m.b + nY * hok) : 440;
   const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
   const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
   const ns = 'http://www.w3.org/2000/svg';
@@ -1113,7 +1120,7 @@ const SECTIES = [
   {id: 'ud', theorie: true, titel: 'Uitleg: een grafiek tekenen bij een tabel', ctx: 'uitleg', anim: {soort: 'tekenen'},
    controle: {vraag: 'De grafiek gaat omhoog als je van links naar rechts kijkt. Hoe heet dat stuk?', opties: ['stijgend', 'dalend', 'constant'], ans: 0, terug: 4, tip: 'Kijk nog eens naar de gekleurde stukken.'}},
 
-  {id: 'd1', nr: '1', deel: '', ctx: 'fleur', dom: DD, vraag: ['De metingen (0, 0) en (5, 1) staan al in het assenstelsel.'], type: 'stappen', eind: 'WI/K/4.6 · tabel en grafiek koppelen · kerndoel 12',
+  {id: 'd1', nr: '1', deel: '', ctx: 'fleur', dom: DD, metingen: T_FLEUR.xs.map((x, i) => [x, T_FLEUR.ans[i]]), vraag: ['De metingen (0, 0) en (5, 1) staan al in het assenstelsel.'], type: 'stappen', eind: 'WI/K/4.6 · tabel en grafiek koppelen · kerndoel 12',
    delen: [{letter: 'a', bij: 0, vraag: ['Wat zet je bij de verticale as?']}, {letter: 'b', bij: 1, vraag: ['Schrijf de andere metingen als coördinaten op.']}],
    velden: [{lab: 'Bij de verticale as:', soort: 'keuze', opties: KEUZE.concat(['afstand in km', 'tijd in minuten']), ans: 1},
             {tpl: '(10, {})', ans: [2]}, {tpl: '(15, {})', ans: [4]}, {tpl: '({}, 5)', ans: [20]}, {tpl: '({}, {})', ans: [25, 6]}, {tpl: '({}, {})', ans: [30, 7]}],
@@ -1623,7 +1630,7 @@ SECTIES.push(
   {id: 'kd', theorie: true, titel: 'Uitleg: een grafiek tekenen bij een tabel', ctx: 'uitleg', anim: {soort: 'tekenen'},
    controle: {vraag: 'De grafiek gaat omhoog als je van links naar rechts kijkt. Hoe heet dat stuk?', opties: ['stijgend', 'dalend', 'constant'], ans: 0, terug: 4, tip: 'Kijk nog eens naar de gekleurde stukken.'}},
 
-  {id: 'kD1', nr: '1', deel: '', ctx: 'kdHoog', dom: KDD, vraag: ['Fenna wil een grafiek tekenen bij de tabel.'], type: 'stappen', eind: 'WI/K/4.6 (KB) · tabel en grafiek koppelen · kerndoel 12',
+  {id: 'kD1', nr: '1', deel: '', ctx: 'kdHoog', dom: KDD, metingen: T_KHOOG.xs.map((x, i) => [x, T_KHOOG.ans[i]]), vraag: ['Fenna wil een grafiek tekenen bij de tabel.'], type: 'stappen', eind: 'WI/K/4.6 (KB) · tabel en grafiek koppelen · kerndoel 12',
    delen: [{letter: 'a', bij: 0, vraag: ['Wat zet ze bij de horizontale as?']}, {letter: 'b', bij: 1, vraag: ['Schrijf de metingen als punten op.']}],
    velden: [{lab: 'Horizontaal:', soort: 'keuze', opties: KEUZE.concat(['tijd in minuten', 'hoogte in m']), ans: 1},
             {tpl: '(5, {})', ans: [250]}, {tpl: '(15, {})', ans: [400]}, {tpl: '({}, {})', ans: [25, 200]}],
@@ -1781,7 +1788,7 @@ Object.assign(CTX, {
   ktBaby: {intro: ['De grafiek laat zien hoe lang een baby is.'], graf: graf({x: [0, 6], y: [48, 72], xs: 1, ys: 2, zaagY: true, lx: 'leeftijd in maanden', ly: 'lengte in cm'}, {lijnen: [lijn([[0, 52], [1, 56], [2, 58], [3, 60], [4, 64], [5, 66], [6, 68]])]})}
 });
 TOETS_BRON.push(
-  {id: 'kt1', nr: '1', deel: '', ctx: 'ktA', dom: KT, niveau: ['k'], vraag: ['Schrijf de coördinaten van A en B op.'], type: 'stappen', velden: [{tpl: 'A({}; {})', ans: [2, 3.5]}, {tpl: 'B({}, {})', ans: [5, 1]}], hint: [], uitleg: ['A(2; 3,5) en B(5, 1).']},
+  {id: 'kt1', nr: '1', deel: '', ctx: 'ktA', dom: KT, niveau: ['k'], vraag: ['Schrijf de coördinaten van A en B op.'], type: 'stappen', velden: [{tpl: 'A({}; {})', ans: [2, 3.5]}, {tpl: 'B({}; {})', ans: [5, 1]}], hint: [], uitleg: ['A(2; 3,5) en B(5; 1).']},
   {id: 'kt2', nr: '2', deel: '', ctx: 'ktRooster', dom: KT, niveau: ['k'], vraag: ['Welk punt is geen roosterpunt?'], type: 'mk', opties: ['A(4; 2,5)', 'B(4, 2)', 'C(0, 3)'], ans: 0, hint: [], uitleg: ['Een roosterpunt heeft alleen hele getallen.', '2,5 is geen heel getal.']},
   {id: 'kt3', nr: '3', deel: '', ctx: 'ktHor', dom: KT, niveau: ['k'], vraag: ['Welk punt ligt op de horizontale as?'], type: 'mk', opties: ['A(0; 1,5)', 'B(1,5; 0)', 'C(1,5; 1,5)'], ans: 1, hint: [], uitleg: ['Op de horizontale as is de tweede coördinaat 0.', 'Dat is (1,5; 0).']},
   {id: 'kt4', nr: '4', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['Teken de punten A(3, 1), B(0, 4) en C(4,5; 3).'], type: 'grafiek', g: R(6, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[3, 1], [0, 4], [4.5, 3]], namen: ['A', 'B', 'C'], min: 3, geenLijn: true, hint: [], uitleg: ['A: 3 naar rechts en 1 omhoog.', 'B(0, 4) ligt op de verticale as.', 'C: 4,5 naar rechts en 3 omhoog.']},
@@ -1834,7 +1841,7 @@ const TOETSVRAGEN = ITEMS.filter(i => i.toets);
 /* =========================================================
    TOESTAND
    ========================================================= */
-const OPSLAG = 'grafieken-h4-1bk-v1';
+const OPSLAG = (/[?&]docent\b/.test(location.search) ? 'docent-' : '') + 'grafieken-h4-1bk-v1';
 let S = laad() || {naam: '', klas: '', start: new Date().toISOString(), huidig: 0, items: {}, gestart: false, klaar: false};
 // bij het openen altijd eerst het startscherm: zo gaat op een gedeelde computer niemand per ongeluk verder in het werk van een ander
 S.gestart = false;
@@ -2054,7 +2061,7 @@ function toonVraag(it){
 function zetAsVakken(it){
   const svg = document.querySelector('#links svg.graf'); if (!svg) return;
   const wrap = document.createElement('div'); wrap.className = 'as-wrap'; svg.replaceWith(wrap); wrap.appendChild(svg);
-  const [ax, ay] = svg._as, W = svg._W, H = svg._H;
+  const [ax, ay] = svg._as, W = svg._W, H = svg._H; wrap.style.setProperty('--ar', W / H); wrap.style.aspectRatio = W + ' / ' + H;
   it.velden.forEach((v, k) => { if (!v.as) return; v.pos.forEach((w, j) => {
     const inp = document.createElement('input'); inp.className = 'asvak'; inp.id = `a${k}_${j}`; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
     inp.setAttribute('aria-label', `${v.as === 'y' ? 'Verticale' : 'Horizontale'} as, vakje ${j + 1}`);
@@ -2203,7 +2210,15 @@ function controleer(it){
     // vrij: de leerling kiest zelf het getal dat hij invult; de andere vakjes worden daarmee nagerekend
     const vrijX = it.vrij ? parseNum(w['a0_0'] || '') : NaN;
     const vrijAns = it.vrij && !isNaN(vrijX) ? it.vrij(vrijX) : null;
+    const vrijPaar = f => it.metingen && f.tpl === '({}, {})';
+    const vast = new Set(), gebruikt = new Set();
+    if (it.metingen) it.velden.forEach(f => { const m = f.tpl && !vrijPaar(f) && f.tpl.match(/^\(([^,]+), ([^)]+)\)$/); if (!m) return; let j = 0;
+      const xy = [m[1], m[2]].map(t => t === '{}' ? f.ans[j++] : parseNum(t)); vast.add(xy.join('|')); });
     it.velden.forEach((f, k) => {
+      if (vrijPaar(f)){ const x = parseNum(w[`a${k}_0`] || ''), y = parseNum(w[`a${k}_1`] || ''), key = x + '|' + y;
+        const ok = it.metingen.some(m => Math.abs(m[0] - x) < 1e-9 && Math.abs(m[1] - y) < 1e-9) && !vast.has(key) && !gebruikt.has(key);
+        if (ok){ gebruikt.add(key); getal(`a${k}_0`, x); getal(`a${k}_1`, y); } else f.ans.forEach((a, j) => getal(`a${k}_${j}`, a, 'Dit punt staat niet in de tabel of heb je al opgeschreven'));
+        return; }
       if (f.tpl || f.as){ (vrijAns ? vrijAns[k] : f.ans).forEach((a, j) => getal(`a${k}_${j}`, a, f.invul && j === 0 && !vrijAns ? 'Verkeerd getal ingevuld in de formule' : '')); return; }
       if (f.soort === 'keuze'){ const raw = w['a' + k]; const ok = +raw === f.ans; if (+raw === 0) geenKeuze++; else leeg = false; if (!ok && !eerste && +raw !== 0) eerste = 'Verkeerde keuze gemaakt'; res.push(['a' + k, ok]); if (!ok) fout++; }
       else getal('a' + k, f.ans);
@@ -4127,6 +4142,216 @@ controleer = function(it){
 };
 
 render();
+/* ---------- ingevulde antwoorden bewaren bij Volgende, Vorige en Overslaan ---------- */
+function bewaarInvoer(){
+  try {
+    const it = ITEMS[S.huidig]; if (!S.gestart || !it || it.theorie || S.toetsScherm || !document.getElementById('invoer')) return;
+    const s = S.items[it.id] || st(it.id); if (s.opgelost) return;
+    const w = verzamel(it); if (!Object.values(w).some(v => String(v).trim() !== '')) return;
+    s.waarden = Object.assign({}, s.waarden || {}, w); bewaar();
+  } catch (e) { console.error('Bewaren:', e); }
+}
+{ const _gaB = ga; ga = function(){ bewaarInvoer(); return _gaB.apply(this, arguments); }; }
+addEventListener('beforeunload', bewaarInvoer);
+addEventListener('pagehide', bewaarInvoer);
+document.addEventListener('visibilitychange', () => { if (document.hidden) bewaarInvoer(); });
+
+/* ---------- vastlopen: Pi Pluis groot in beeld en een seintje voor de docent ----------
+   Vast = 6 keer fout bij één opdracht (ook na de stap-voor-stap-hulp),
+   of in één level 2 opdrachten met hulp die nog niet goed zijn en die je overslaat. */
+const VAST_FOUTEN = 6;
+function hulpVraag(it, reden){
+  S.hulpVragen = S.hulpVragen || [];
+  if (S.hulpVragen.some(h => h.id === it.id && !h.opgelost)) return;
+  const sec = SECTIES.find(x => x.id === it.sectie), lvl = SECTIES.indexOf(sec) + 1;
+  S.hulpVragen.push({id: it.id, nr: it.nr, level: lvl, titel: sec ? sec.titel : '', reden, tijd: new Date().toISOString(), opgelost: false});
+  bewaar(); toonVraagDocent();
+}
+function toonVraagDocent(){
+  if (window.DOCENTMODUS || document.getElementById('hulpDocent')) return;
+  const src = (typeof PP_PLAATJES !== 'undefined' && (PP_PLAATJES.vraag || PP_PLAATJES.denken)) || '';
+  document.body.insertAdjacentHTML('beforeend', `<div id="hulpDocent" role="alertdialog" aria-labelledby="hulpDocentTekst">
+    <div class="hd-kaart">${src ? `<img src="${src}" alt="Professor Pi Pluis">` : ''}
+      <div class="hd-tekst" id="hulpDocentTekst">Vraag je docent om hulp.</div>
+      <div class="hd-sub">Dit is een lastige.<br>Steek je vinger op.<br>Je docent helpt je verder.</div>
+      <button class="knop hoofd" id="hulpDocentOk">Oké, ik steek mijn vinger op</button></div></div>`);
+  document.getElementById('hulpDocentOk').onclick = () => document.getElementById('hulpDocent').remove();
+  try { if (window.speechSynthesis){ const u = new SpeechSynthesisUtterance('Vraag je docent om hulp.'); u.lang = 'nl-NL'; speechSynthesis.speak(u); } } catch (e) {}
+}
+document.head.insertAdjacentHTML('beforeend', `<style>
+#hulpDocent{position:fixed;inset:0;z-index:1000;background:rgba(94,6,150,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+#hulpDocent .hd-kaart{background:#fff;border:5px solid #E924D5;border-radius:24px;max-width:520px;width:100%;max-height:calc(100vh - 24px);overflow:auto;text-align:center;padding:16px 18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35);animation:hdIn .4s ease-out}
+#hulpDocent img{width:min(260px,45vh);height:auto;display:block;margin:0 auto 4px}
+#hulpDocent .hd-tekst{font:800 clamp(24px,4.5vw,34px)/1.2 Montserrat,sans-serif;color:#5E0696;margin:4px 0 8px}
+#hulpDocent .hd-sub{font:600 17px/1.5 Montserrat,sans-serif;color:#2a1640;margin-bottom:14px}
+@keyframes hdIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+</style>`);
+{ const _ctrlV = controleer;
+  controleer = function(it){
+    const r = _ctrlV.apply(this, arguments);
+    try {
+      if (it && !it.toets && !it.theorie){ const s = S.items[it.id];
+        if (s && s.opgelost){ (S.hulpVragen || []).forEach(h => { if (h.id === it.id && !h.opgelost){ h.opgelost = true; bewaar(); } }); }
+        else if (s && s.pogingen.filter(p => !p.goed).length >= VAST_FOUTEN) hulpVraag(it, VAST_FOUTEN + ' keer fout');
+      }
+    } catch (e) { console.error('Hulp:', e); }
+    return r;
+  };
+}
+{ const _gaV = ga;
+  ga = function(i){
+    try {
+      const it = ITEMS[S.huidig];
+      if (S.gestart && it && !it.theorie && !it.toets && i > S.huidig){ const s = S.items[it.id];
+        if (s && s.hulpGetoond && !s.opgelost){
+          const vast = ITEMS.filter(x => x.sectie === it.sectie && !x.theorie && !x.toets && S.items[x.id] && S.items[x.id].hulpGetoond && !S.items[x.id].opgelost);
+          if (vast.length >= 2) hulpVraag(it, vast.length + ' opdrachten in dit level niet gelukt, ook niet met hulp');
+        }
+      }
+    } catch (e) { console.error('Hulp:', e); }
+    return _gaV.apply(this, arguments);
+  };
+}
+
+/* ---------- tabellen passen altijd: te breed? dan wordt de letter kleiner ---------- */
+function pasTabellen(){
+  document.querySelectorAll('.vt-wrap').forEach(w => { const t = w.querySelector('table'); if (!t) return;
+    t.style.fontSize = ''; let f = parseFloat(getComputedStyle(t).fontSize), n = 0;
+    while (w.scrollWidth > w.clientWidth + 1 && f > 11 && n++ < 20){ f -= 1; t.style.fontSize = f + 'px';
+      t.querySelectorAll('td').forEach(td => { td.style.minWidth = '0'; td.style.paddingLeft = td.style.paddingRight = '5px'; }); } });
+}
+/* ---------- nieuwe begrippen vet, zodat leerlingen zien wat ze leren ---------- */
+const BEGRIPPEN = ['horizontale as', 'verticale as', 'assenstelsel', 'oorsprong', 'coördinaten', 'coördinaat', 'roosterpunten', 'roosterpunt',
+  'roosterlijnen', 'roosterlijn', 'stapgrootte', 'zaagtand', 'stijgend', 'dalend', 'constant', 'kommagetallen', 'kommagetal', 'puntkomma', 'haakjes', 'verband'];
+const BEGRIP_RE = new RegExp('(?<![A-Za-zÀ-ÿ])(' + BEGRIPPEN.join('|') + ')(?![A-Za-zÀ-ÿ])', 'gi');
+document.head.insertAdjacentHTML('beforeend', '<style>b.begrip{font-weight:800;color:#C2129F}</style>');
+function vetBegrippen(){
+  document.querySelectorAll('#main .rechts').forEach(root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('input,select,textarea,button,option,svg,script,style,b.begrip,.optie,label.pp-niv')
+      ? NodeFilter.FILTER_REJECT : (BEGRIP_RE.lastIndex = 0, BEGRIP_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)});
+    const lijst = []; while (w.nextNode()) lijst.push(w.currentNode);
+    lijst.forEach(n => { const f = document.createDocumentFragment(); let laatst = 0; const t = n.nodeValue; BEGRIP_RE.lastIndex = 0; let m;
+      while ((m = BEGRIP_RE.exec(t))){ f.append(t.slice(laatst, m.index)); const b = document.createElement('b'); b.className = 'begrip'; b.textContent = m[0]; f.append(b); laatst = m.index + m[0].length; }
+      f.append(t.slice(laatst)); n.replaceWith(f); });
+  });
+}
+{ let wacht = null; const plan = () => { clearTimeout(wacht); wacht = setTimeout(() => { pasTabellen(); vetBegrippen(); }, 30); };
+  new MutationObserver(plan).observe(document.body, {childList: true, subtree: true}); addEventListener('resize', plan); }
+
+/* ---------- docentmodus: open de app met ?docent achter de link ----------
+   Alles staat open, je kiest zelf niveau en route, je ziet het goede antwoord
+   en je kunt per opdracht een fout noteren. Er gaat niets naar Supabase. */
+(function(){
+  if (!/[?&]docent\b/.test(location.search)) return;
+  window.DOCENTMODUS = true;
+  if (window.APP_CONFIG){ window.APP_CONFIG.SUPABASE_URL = ''; window.APP_CONFIG.SUPABASE_ANON_KEY = ''; }
+  wolkLater = function(){}; wolkNu = function(){};
+  const FOUT_KEY = OPSLAG + '-fouten';
+  const D = {route: localStorage.getItem(OPSLAG + '-route') || 'alle', open: localStorage.getItem(OPSLAG + '-paneel') !== 'dicht'};
+  const fouten = () => { try { return JSON.parse(localStorage.getItem(FOUT_KEY)) || {}; } catch (e) { return {}; } };
+  const zetFouten = f => localStorage.setItem(FOUT_KEY, JSON.stringify(f));
+
+  // geen slot op uitleg, routes en eindtoets
+  actief = function(it){ return opNiveau(it) && (D.route === 'alle' || !it.route || it.route.includes(D.route)); };
+  window.lesActief = actief;
+  const zetRoutes = () => { S.route = S.route || {}; SECTIES.forEach(s => { S.route[s.id] = D.route === 'alle' ? 'd' : D.route; }); };
+  ga = function(i){
+    const richting = i >= S.huidig ? 1 : -1;
+    while (ITEMS[i] && (ITEMS[i].theorie ? !opNiveau(ITEMS[i]) : !actief(ITEMS[i]))) i += richting;
+    if (!ITEMS[i]) return;
+    S.toetsScherm = false; return _ga.call(this, i);
+  };
+  render = function(){
+    syncVragen(); zetRoutes();
+    if (S.gestart && !S.toetsScherm){ const it = ITEMS[S.huidig];
+      if (it && (it.theorie ? !opNiveau(it) : !actief(it))){ const k = ITEMS.findIndex(x => x.theorie ? opNiveau(x) : actief(x)); if (k >= 0) S.huidig = k; } }
+    const r = _render.apply(this, arguments);
+    try { toonRoute(); const v = document.getElementById('volgende'); if (v) v.disabled = false; paneel(); } catch (e) { console.error('Docent:', e); }
+    return r;
+  };
+
+  const nl = v => String(v).replace('.', ',');
+  function antwoord(it){
+    if (it.theorie) return 'Dit is de uitleg. Hier hoort geen antwoord bij.';
+    return juistTekst(it) || '–';
+  }
+  function vulGoed(it){
+    if (it.type === 'stappen'){
+      it.velden.forEach((f, k) => {
+        if (f.tpl || f.as) f.ans.forEach((a, j) => { const e = document.getElementById('a' + k + '_' + j); if (e) e.value = nl(a); });
+        else { const e = document.getElementById('a' + k); if (e) e.value = f.soort === 'keuze' ? String(f.ans) : nl(f.ans); }
+      });
+    } else if (it.type === 'mk'){
+      [].concat(it.ans).forEach(k => { const o = document.querySelector('.optie[data-k="' + k + '"]'); if (o && !o.classList.contains('gekozen')) o.click(); });
+    } else if (it.type === 'grafiek'){
+      const svg = document.querySelector('#links svg.graf'), vang = svg && svg.querySelector('rect.klik'); if (!vang) return;
+      it.pts.forEach(([x, y]) => { const pt = svg.createSVGPoint(); pt.x = svg._X(x); pt.y = svg._Y(y); const q = pt.matrixTransform(svg.getScreenCTM());
+        vang.dispatchEvent(new MouseEvent('click', {clientX: q.x, clientY: q.y, bubbles: true})); });
+    } else if (it.type === 'kleur'){
+      Object.entries(it.ans).forEach(([id, k]) => { const p = document.querySelector('.pen[data-pen="' + k + '"]'), o = document.querySelector('[data-obj="' + id + '"]');
+        if (p && o){ p.click(); o.dispatchEvent(new MouseEvent('click', {bubbles: true})); } });
+    }
+    const b = document.getElementById('ber'); if (b && !b.value) b.value = '1 + 1 = 2';
+  }
+  const naamVan = it => { const sec = SECTIES.find(s => s.id === it.sectie);
+    return `${NIVEAU_NAAM[niveauVan()]} · ${sec ? sec.naam || sec.titel || sec.id : ''} · ${it.theorie ? 'Uitleg' : it.toets ? 'Eindtoets vraag ' + (TOETSVRAGEN.indexOf(it) + 1) : 'Opdracht ' + it.nr}`; };
+
+  document.head.insertAdjacentHTML('beforeend', `<style>
+#docPaneel{position:fixed;left:125px;bottom:6px;z-index:900;width:330px;max-width:calc(100vw - 135px);max-height:calc(100vh - 140px);overflow:auto;background:#fff;border:3px solid #5E0696;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 13px Montserrat,sans-serif;color:#2a1640}
+#docPaneel .dk{display:flex;align-items:center;gap:6px;background:#5E0696;color:#fff;padding:6px 10px;cursor:pointer;font-weight:800}
+#docPaneel .db{padding:8px 10px;display:grid;gap:7px}
+#docPaneel .rij{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#docPaneel button{font:700 12px Montserrat,sans-serif;border:2px solid #5E0696;background:#fff;color:#5E0696;border-radius:999px;padding:3px 9px;cursor:pointer}
+#docPaneel button.aan{background:#5E0696;color:#fff}
+#docPaneel button.roze{border-color:#E924D5;background:#E924D5;color:#fff}
+#docPaneel .antw{background:#E9FCFF;border-radius:8px;padding:6px 8px;font-weight:700;word-break:break-word}
+#docPaneel textarea{width:100%;box-sizing:border-box;min-height:46px;font:500 13px Montserrat,sans-serif;border:2px solid #ccc;border-radius:8px;padding:4px 6px}
+#docPaneel .lijst{font-weight:500;font-size:12px;max-height:120px;overflow:auto;border-top:1px solid #eee;padding-top:4px}
+#docPaneel.dicht .db{display:none}
+</style>`);
+
+  function paneel(){
+    if (!S.gestart) return;
+    let p = document.getElementById('docPaneel');
+    if (!p){ p = document.createElement('div'); p.id = 'docPaneel'; document.body.appendChild(p); }
+    const it = S.toetsScherm ? null : ITEMS[S.huidig], f = fouten(), lijst = Object.values(f);
+    const knop = (attr, w, tekst, aan) => `<button data-${attr}="${w}" class="${aan ? 'aan' : ''}">${tekst}</button>`;
+    p.className = D.open ? '' : 'dicht';
+    p.innerHTML = `<div class="dk" id="docKop">🧑‍🏫 Docentmodus <span style="margin-left:auto">${D.open ? '▾' : '▸'}</span></div>
+      <div class="db">
+        <div class="rij">Niveau: ${knop('niv', 'b', 'Basis', niveauVan() === 'b')}${knop('niv', 'k', 'Kader', niveauVan() === 'k')}</div>
+        <div class="rij">Route: ${knop('rt', 'alle', 'Alle', D.route === 'alle')}${knop('rt', 'o', 'Stap voor stap', D.route === 'o')}${knop('rt', 'd', 'Hoofd', D.route === 'd')}${knop('rt', 'u', 'Sterren', D.route === 'u')}</div>
+        ${it ? `<div><b>${esc(naamVan(it))}</b>${it.route ? ' <span style="color:#E924D5">(route ' + it.route.map(r => ROUTE_NAAM[r]).join(', ') + ')</span>' : ''}</div>
+        <div class="antw" id="docAntw" hidden>Goed antwoord: ${esc(antwoord(it))}</div>
+        <div class="rij"><button id="docToon">👁 Toon antwoord</button>${it.theorie ? '' : '<button id="docVul">✔ Vul goed in</button>'}</div>
+        <textarea id="docNotitie" placeholder="Wat klopt hier niet? Typ het hier.">${esc((f[it.id] || {}).tekst || '')}</textarea>
+        <div class="rij"><button class="roze" id="docBewaar">Fout bewaren</button>${f[it.id] ? '<button id="docWeg">Weghalen</button>' : ''}</div>` : ''}
+        <div class="lijst"><b>Genoteerde fouten: ${lijst.length}</b>${lijst.map(x => `<div>• <a href="#" data-naar="${x.id}" data-n="${x.niv}">${esc(x.waar)}</a>: ${esc(x.tekst)}</div>`).join('')}</div>
+        <div class="rij"><button id="docKopieer">⧉ Kopieer foutenlijst</button><button id="docReset">Alles opnieuw</button></div>
+        <div id="docMelding" style="color:#5E0696"></div>
+      </div>`;
+    p.querySelector('#docKop').onclick = () => { D.open = !D.open; localStorage.setItem(OPSLAG + '-paneel', D.open ? 'open' : 'dicht'); paneel(); };
+    p.querySelectorAll('[data-niv]').forEach(b => b.onclick = () => { S.niveau = b.dataset.niv; bewaar(); render(); });
+    p.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { D.route = b.dataset.rt; localStorage.setItem(OPSLAG + '-route', D.route); bewaar(); render(); });
+    p.querySelectorAll('[data-naar]').forEach(a => a.onclick = e => { e.preventDefault(); S.niveau = a.dataset.n; syncVragen(); const k = ITEMS.findIndex(x => x.id === a.dataset.naar); if (k >= 0) ga(k); });
+    if (it){
+      p.querySelector('#docToon').onclick = () => { const a = p.querySelector('#docAntw'); a.hidden = !a.hidden; };
+      const v = p.querySelector('#docVul'); if (v) v.onclick = () => { try { vulGoed(it); } catch (e) { console.error(e); } };
+      p.querySelector('#docBewaar').onclick = () => { const t = p.querySelector('#docNotitie').value.trim(), g = fouten();
+        if (t) g[it.id] = {id: it.id, niv: niveauVan(), waar: naamVan(it), tekst: t}; else delete g[it.id]; zetFouten(g); paneel(); p.querySelector('#docMelding').textContent = t ? 'Bewaard.' : ''; };
+      const w = p.querySelector('#docWeg'); if (w) w.onclick = () => { const g = fouten(); delete g[it.id]; zetFouten(g); paneel(); };
+    }
+    p.querySelector('#docKopieer').onclick = () => { const t = Object.values(fouten()).map(x => `${x.waar} (${x.id}): ${x.tekst}`).join('\n') || 'Geen fouten genoteerd.';
+      const m = p.querySelector('#docMelding'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { m.textContent = 'Gekopieerd. Plak de lijst in je bericht aan Claude.'; }, () => { m.textContent = t; }); };
+    p.querySelector('#docReset').onclick = () => { const niv = niveauVan();
+      S = {naam: 'Docent', klas: 'docent', start: new Date().toISOString(), huidig: 0, items: {}, gestart: true, klaar: false, niveau: niv}; bewaar(); render();
+      document.getElementById('docMelding').textContent = 'Alle antwoorden zijn gewist. Je genoteerde fouten blijven staan.'; };
+  }
+
+  if (!S.gestart || !S.naam){ S = {naam: 'Docent', klas: 'docent', start: new Date().toISOString(), huidig: 0, items: {}, gestart: true, klaar: false, niveau: S.niveau || 'b'}; }
+  S.code = null; bewaar(); render();
+})();
+
 })();
 
 </script>
