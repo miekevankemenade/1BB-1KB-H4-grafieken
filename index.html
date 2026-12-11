@@ -4265,6 +4265,42 @@ function vetBegrippen(){
 { let wacht = null; const plan = () => { clearTimeout(wacht); wacht = setTimeout(() => { pasTabellen(); vetBegrippen(); }, 30); };
   new MutationObserver(plan).observe(document.body, {childList: true, subtree: true}); addEventListener('resize', plan); }
 
+/* ---------- lang niets gedaan? Pi Pluis laat je soms schrikken ----------
+   Na 90 seconden zonder klikken, typen of bewegen springt Pi Pluis groot in beeld.
+   Daarna pas weer na een langere pauze, zodat het een verrassing blijft. */
+{ const STIL_EERST = 90000, STIL_DAARNA = 180000;
+  let laatst = Date.now(), wachtTot = STIL_EERST, gedaan = 0;
+  ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, () => { laatst = Date.now(); }, {passive: true, capture: true}));
+  document.head.insertAdjacentHTML('beforeend', `<style>
+#boe{position:fixed;inset:0;z-index:1001;display:flex;align-items:center;justify-content:center;background:rgba(94,6,150,.35);cursor:pointer}
+#boe .boe-kaart{background:#fff;border:5px solid #E924D5;border-radius:24px;padding:14px 22px 18px;text-align:center;animation:boeIn .5s cubic-bezier(.2,1.6,.4,1),boeSchud .5s .5s 2}
+#boe img{width:min(240px,40vh);height:auto;display:block;margin:0 auto}
+#boe .boe-groot{font:900 clamp(34px,7vw,56px)/1 Montserrat,sans-serif;color:#E924D5;letter-spacing:2px}
+#boe .boe-sub{font:700 18px/1.5 Montserrat,sans-serif;color:#5E0696;margin-top:6px}
+@keyframes boeIn{from{transform:scale(.1) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes boeSchud{0%,100%{transform:translateX(0)}25%{transform:translateX(-14px) rotate(-3deg)}75%{transform:translateX(14px) rotate(3deg)}}
+</style>`);
+  const zinnen = ['Hé, ben je er nog?', 'Wakker worden!', 'Niet in slaap vallen!', 'Ik zie je wel!'];
+  function boe(){
+    if (document.getElementById('boe') || document.getElementById('hulpDocent')) return;
+    const src = (typeof PP_PLAATJES !== 'undefined' && (PP_PLAATJES.toveren || PP_PLAATJES.juichen)) || '';
+    document.body.insertAdjacentHTML('beforeend', `<div id="boe" role="alert"><div class="boe-kaart">${src ? `<img src="${src}" alt="Professor Pi Pluis">` : ''}
+      <div class="boe-groot">BOE!</div><div class="boe-sub">${zinnen[Math.floor(Math.random() * zinnen.length)]}<br>Ga verder met je opdracht.</div></div></div>`);
+    try { const ac = new (window.AudioContext || window.webkitAudioContext)(), o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'square'; o.frequency.setValueAtTime(180, ac.currentTime); o.frequency.exponentialRampToValueAtTime(900, ac.currentTime + 0.25);
+      g.gain.setValueAtTime(0.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.4); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.4); } catch (e) {}
+    const weg = () => { const b = document.getElementById('boe'); if (b) b.remove(); };
+    document.getElementById('boe').onclick = weg; setTimeout(weg, 5000);
+  }
+  setInterval(() => {
+    if (window.DOCENTMODUS || !S.gestart || S.klaar || document.hidden) { laatst = Date.now(); return; }
+    const it = ITEMS[S.huidig]; if (!it || it.toets || S.toetsScherm) { laatst = Date.now(); return; }
+    const t = window.BOE_TEST ? window.BOE_TEST * (gedaan ? 2 : 1) : wachtTot;
+    if (Date.now() - laatst >= t){ boe(); laatst = Date.now(); wachtTot = STIL_DAARNA; gedaan++; }
+  }, window.BOE_TEST ? 500 : 5000);
+  window.__boe = boe;
+}
+
 /* ---------- docentmodus: open de app met ?docent achter de link ----------
    Alles staat open, je kiest zelf niveau en route, je ziet het goede antwoord
    en je kunt per opdracht een fout noteren. Er gaat niets naar Supabase. */
