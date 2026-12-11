@@ -1405,8 +1405,8 @@ Object.assign(CTX, {
 
 /* ---------- kader § 4.5 ---------- */
 const GROEI_GEM = [[1, 75], [2, 85], [3, 95], [4, 105], [5, 110], [6, 115]];
-const groeiLijnen = () => [lijn(GROEI_GEM.map(p => [p[0], p[1] + 10]), {kleur: '#1F9BB0'}), lijn(GROEI_GEM), lijn(GROEI_GEM.map(p => [p[0], p[1] - 10]), {kleur: '#1F9BB0'})];
-const GROEI_CFG = {x: [0, 6], y: [50, 130], xs: 1, ys: 5, labY: 10, zaagY: true, lx: 'leeftijd in jaren', ly: 'lengte in cm'};
+const groeiLijnen = () => [lijn(GROEI_GEM.map(p => [p[0], p[1] + 10]), {kleur: '#1F6FEB'}), lijn(GROEI_GEM), lijn(GROEI_GEM.map(p => [p[0], p[1] - 10]), {kleur: '#1F6FEB'})];
+const GROEI_CFG = {x: [0, 6], y: [50, 130], xs: 1, gridX: 0.5, labX: 1, ys: 5, labY: 10, zaagY: true, lx: 'leeftijd in jaren', ly: 'lengte in cm'};
 const DELEN_LIDA = [
   {id: 'g1', naam: 'van 0 tot 2 jaar', glad: true, pts: [[0, 50], [1, 70], [2, 85]]},
   {id: 'g2', naam: 'van 2 tot 10 jaar', glad: true, pts: [[2, 85], [6, 108], [10, 130]]},
