@@ -747,6 +747,8 @@ function rooster(kol, rij, vlakken, opt){
 
 /* ---------- bouwstenen voor de plaatjes ---------- */
 // R(n, m): een leeg rooster van 0 tot n (horizontaal) en 0 tot m (verticaal)
+// zijden van een figuur: elk punt met het volgende, en het laatste weer met het eerste
+const rand = P => P.map((p, i) => [p, P[(i + 1) % P.length]]);
 const R = (nx, ny, extra) => Object.assign({x: [0, nx], y: [0, ny], xs: 1, ys: 1, snapX: 1, snapY: 1, lx: '', ly: ''}, extra || {});
 const graf = (cfg, opt) => () => maakGrafiek(cfg, opt || {});
 // tabel boven het assenstelsel
@@ -964,7 +966,7 @@ const SECTIES = [
    uitleg: ['a: Q ligt het hoogst: 6,5 hokjes boven de horizontale as.', 'b: P ligt het meest links: 1 hokje van de verticale as.', 'c: Q(3; 6,5) en S(6,5; 3).', 'd: R(5, 6).']},
 
   {id: 'aU2', nr: 'U2', deel: '', ctx: 'cirkel', dom: DA, route: ['u'], vraag: ['Punt C(2, 2) is een hoekpunt van het vierkant.', '', 'Teken de andere drie hoekpunten D, E en F.', 'Klik op het rooster om een punt te zetten.'], type: 'grafiek',
-   g: R(8, 8), cirkels: [[4, 4, 3]], letters: [[4, 4, 'A'], [2, 2, 'C', -22, 20]], pts: [[6, 2], [6, 6], [2, 6]], namen: ['D', 'E', 'F'], min: 3, geenLijn: true, eind: 'WI/K/3.3 · een aanpak bedenken met coördinaten · kerndoel 14',
+   g: R(8, 8), cirkels: [[4, 4, 3]], letters: [[4, 4, 'A'], [2, 2, 'C', -22, 20]], pts: [[6, 2], [6, 6], [2, 6]], namen: ['D', 'E', 'F'], min: 3, geenLijn: true, lijnTool: true, eind: 'WI/K/3.3 · een aanpak bedenken met coördinaten · kerndoel 14',
    hint: ['Van C naar A ga je 2 hokjes naar rechts en 2 hokjes omhoog.', 'Alle hoekpunten liggen even ver van A.', 'De zijden van het vierkant zijn 4 hokjes lang.'],
    uitleg: ['Van C naar A: 2 rechts en 2 omhoog.', 'De hoekpunten zijn D(6, 2), E(6, 6) en F(2, 6).', 'Elke zijde van het vierkant is 4 hokjes lang.']},
 
@@ -1005,7 +1007,7 @@ const SECTIES = [
    uitleg: ['B(4, 2): 4 naar rechts en 2 omhoog.', 'K(1, 5): 1 naar rechts en 5 omhoog.', 'M(0, 3): 0 naar rechts en 3 omhoog. M ligt op de verticale as.']},
 
   {id: 'b4', nr: '4', deel: '', ctx: 'b4', dom: DBB, route: ['o', 'd'], vraag: ['Teken de punten A(2, 1), B(5, 2), C(4, 0), D(1, 5), E(0, 3) en F(3, 4).', 'Klik op het rooster om een punt te zetten.'], type: 'grafiek',
-   g: R(6, 6, {oorsprong: 'O'}), pts: [[2, 1], [5, 2], [4, 0], [1, 5], [0, 3], [3, 4]], namen: ['A', 'B', 'C', 'D', 'E', 'F'], min: 6, geenLijn: true,
+   g: R(6, 6, {oorsprong: 'O'}), pts: [[2, 1], [5, 2], [4, 0], [1, 5], [0, 3], [3, 4]], namen: ['A', 'B', 'C', 'D', 'E', 'F'], min: 6, geenLijn: true, lijnTool: true,
    hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'C(4, 0) ligt op de horizontale as.', 'E(0, 3) ligt op de verticale as.'],
    uitleg: ['Voor elk punt: eerst naar rechts, dan omhoog.', 'C(4, 0) ligt op de horizontale as.', 'E(0, 3) ligt op de verticale as.']},
 
@@ -1017,19 +1019,19 @@ const SECTIES = [
    hint: ['Tel de hokjes vanaf de oorsprong O.', 'Een punt op de horizontale as ligt op de liggende lijn.', 'Een punt op de verticale as ligt op de staande lijn.'],
    uitleg: ['Langs beide assen: 1, 2, 3, 4, 5.', 'a: C ligt op de horizontale as.', 'b: E ligt op de verticale as.']},
 
-  {id: 'bO6', nr: 'O6', deel: '', ctx: 'leeg', dom: DBB, route: ['o'], vraag: ['Teken de punten A(1, 2), B(7, 2), C(7, 5) en D(1, 5).', 'Klik ze in deze volgorde aan: eerst A, dan B, dan C en dan D.', 'De app verbindt de punten.'], type: 'grafiek',
-   g: R(9, 6, {oorsprong: 'O'}), pts: [[1, 2], [7, 2], [7, 5], [1, 5]], namen: ['A', 'B', 'C', 'D'], min: 4, volgorde: 'klik', sluit: true,
-   hint: ['A(1, 2): ga 1 hokje naar rechts en 2 hokjes omhoog.', 'B(7, 2): ga 7 hokjes naar rechts en 2 omhoog.', 'Klik eerst A, dan B, dan C en dan D.'],
+  {id: 'bO6', nr: 'O6', deel: '', ctx: 'leeg', dom: DBB, route: ['o'], vraag: ['Teken de punten A(1, 2), B(7, 2), C(7, 5) en D(1, 5).', 'Teken daarna zelf de lijnen.', 'Verbind A met B, B met C, C met D en D met A.', 'Klik op 📏 Lijn tekenen. Klik dan op het beginpunt en het eindpunt van een lijn.'], type: 'grafiek',
+   g: R(9, 6, {oorsprong: 'O'}), pts: [[1, 2], [7, 2], [7, 5], [1, 5]], namen: ['A', 'B', 'C', 'D'], min: 4, geenLijn: true, lijnTool: true, lijnenNodig: rand([[1, 2], [7, 2], [7, 5], [1, 5]]),
+   hint: ['A(1, 2): ga 1 hokje naar rechts en 2 hokjes omhoog.', 'B(7, 2): ga 7 hokjes naar rechts en 2 omhoog.', 'Teken met 📏 de lijnen: A naar B, B naar C, C naar D en D naar A.'],
    uitleg: ['A(1, 2), B(7, 2), C(7, 5) en D(1, 5).', 'Je krijgt een rechthoek.']},
 
-  {id: 'b6', nr: '6', deel: '', ctx: 'leeg', dom: DBB, route: ['d', 'u'], vraag: ['Teken de punten P(4, 1), Q(7, 4), R(4, 7) en S(1, 4).', 'Klik ze in deze volgorde aan.', 'De app verbindt S weer met P.'], type: 'grafiek',
-   g: R(8, 8, {oorsprong: 'O'}), pts: [[4, 1], [7, 4], [4, 7], [1, 4]], namen: ['P', 'Q', 'R', 'S'], min: 4, volgorde: 'klik', sluit: true,
-   hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'Klik eerst P, dan Q, dan R en dan S.'],
+  {id: 'b6', nr: '6', deel: '', ctx: 'leeg', dom: DBB, route: ['d', 'u'], vraag: ['Teken de punten P(4, 1), Q(7, 4), R(4, 7) en S(1, 4).', 'Teken daarna zelf de lijnen.', 'Verbind P met Q, Q met R, R met S en S met P.', 'Klik op 📏 Lijn tekenen. Klik dan op het beginpunt en het eindpunt van een lijn.'], type: 'grafiek',
+   g: R(8, 8, {oorsprong: 'O'}), pts: [[4, 1], [7, 4], [4, 7], [1, 4]], namen: ['P', 'Q', 'R', 'S'], min: 4, geenLijn: true, lijnTool: true, lijnenNodig: rand([[4, 1], [7, 4], [4, 7], [1, 4]]),
+   hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'Teken met 📏 de lijnen: P naar Q, Q naar R, R naar S en S naar P.'],
    uitleg: ['P(4, 1), Q(7, 4), R(4, 7) en S(1, 4).', 'Je krijgt een vierkant dat op zijn punt staat.']},
 
-  {id: 'bU1', nr: 'U1', deel: '', ctx: 'leeg', dom: DBB, route: ['u'], vraag: ['Teken een raket.', 'Klik de punten in deze volgorde aan:', '(2, 1), (3, 2), (3, 5), (4; 6,5), (5, 5), (5, 2) en (6, 1).', 'De app verbindt het laatste punt weer met het eerste.'], type: 'grafiek',
-   g: R(7, 7, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[2, 1], [3, 2], [3, 5], [4, 6.5], [5, 5], [5, 2], [6, 1]], min: 7, volgorde: 'klik', sluit: true, eind: 'WI/K/6.1 · punten tekenen met kommagetallen · kerndoel 13',
-   hint: ['(4; 6,5) ligt precies tussen 6 en 7 in.', 'Klik de punten in de goede volgorde.', 'Verkeerd punt? Klik op de gum en dan op dat punt.'],
+  {id: 'bU1', nr: 'U1', deel: '', ctx: 'leeg', dom: DBB, route: ['u'], vraag: ['Teken een raket.', 'Zet de punten (2, 1), (3, 2), (3, 5), (4; 6,5), (5, 5), (5, 2) en (6, 1).', 'Teken daarna zelf de lijnen.', 'Verbind ze in deze volgorde. Verbind het laatste punt weer met het eerste.', 'Klik op 📏 Lijn tekenen. Klik dan op het beginpunt en het eindpunt van een lijn.'], type: 'grafiek',
+   g: R(7, 7, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[2, 1], [3, 2], [3, 5], [4, 6.5], [5, 5], [5, 2], [6, 1]], min: 7, geenLijn: true, lijnTool: true, lijnenNodig: rand([[2, 1], [3, 2], [3, 5], [4, 6.5], [5, 5], [5, 2], [6, 1]]), eind: 'WI/K/6.1 · punten tekenen met kommagetallen · kerndoel 13',
+   hint: ['(4; 6,5) ligt precies tussen 6 en 7 in.', 'Teken met 📏 de lijnen tussen de punten, in de goede volgorde.', 'Verkeerd punt? Klik op de gum en dan op dat punt.'],
    uitleg: ['Je zet de punten (2, 1), (3, 2), (3, 5), (4; 6,5), (5, 5), (5, 2) en (6, 1).', 'Het punt (4; 6,5) is de punt van de raket.']},
 
   {id: 'bU2', nr: 'U2', deel: '', ctx: 'bU2', dom: DBB, route: ['u'], vraag: ['Punt R ligt op een van de assen.', 'R ligt 4 hokjes van de oorsprong af.', '', 'Welke coördinaten kan R hebben?', 'Kies twee antwoorden.'], type: 'mk', multi: true,
@@ -1038,7 +1040,7 @@ const SECTIES = [
    uitleg: ['Op de verticale as: R(0, 4).', 'Op de horizontale as: R(4, 0).']},
 
   {id: 'bL', nr: 'L', deel: '', ctx: 'leeg', dom: DBB, route: ['o', 'd', 'u'], vraag: ['Leerdoel: je kunt een punt tekenen.', '', 'Teken de punten A(3, 2), B(5, 4), C(6, 0) en D(0, 5).'], type: 'grafiek',
-   g: R(7, 6, {oorsprong: 'O'}), pts: [[3, 2], [5, 4], [6, 0], [0, 5]], namen: ['A', 'B', 'C', 'D'], min: 4, geenLijn: true,
+   g: R(7, 6, {oorsprong: 'O'}), pts: [[3, 2], [5, 4], [6, 0], [0, 5]], namen: ['A', 'B', 'C', 'D'], min: 4, geenLijn: true, lijnTool: true,
    hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'C ligt op de horizontale as en D op de verticale as.'],
    uitleg: ['A(3, 2), B(5, 4), C(6, 0) en D(0, 5).']}
  ]},
@@ -1298,7 +1300,7 @@ const TOETS_BRON = [
   {id: 't1', nr: '1', deel: '', ctx: 'tA', dom: DT, vraag: ['Schrijf de coördinaten van A en B op.'], type: 'stappen', velden: [{tpl: 'A({}, {})', ans: [3, 5]}, {tpl: 'B({}, {})', ans: [6, 2]}], hint: [], uitleg: ['A(3, 5) en B(6, 2).', 'Eerst opzij, dan omhoog.']},
   {id: 't2', nr: '2', deel: '', ctx: 'tK', dom: DT, vraag: ['Welke coördinaten heeft punt K?'], type: 'mk', opties: ['(2, 4)', '(4, 2)', '(4, 4)'], ans: 0, hint: [], uitleg: ['K ligt 2 hokjes naar rechts en 4 hokjes omhoog.', 'K(2, 4).']},
   {id: 't3', nr: '3', deel: '', ctx: 'tPQR', dom: DT, vraag: ['Van welke twee punten is de eerste coördinaat gelijk?'], type: 'mk', opties: ['P en Q', 'Q en R', 'P en R'], ans: 1, hint: [], uitleg: ['P(1, 3), Q(5, 3) en R(5, 6).', 'Q en R hebben allebei 5 als eerste coördinaat.']},
-  {id: 't4', nr: '4', deel: '', ctx: 't0', dom: DT, vraag: ['Teken de punten A(4, 1), B(0, 3) en C(5, 5).'], type: 'grafiek', g: R(6, 6, {oorsprong: 'O'}), pts: [[4, 1], [0, 3], [5, 5]], namen: ['A', 'B', 'C'], min: 3, geenLijn: true, hint: [], uitleg: ['A: 4 naar rechts en 1 omhoog.', 'B(0, 3) ligt op de verticale as.', 'C: 5 naar rechts en 5 omhoog.']},
+  {id: 't4', nr: '4', deel: '', ctx: 't0', dom: DT, vraag: ['Teken de punten A(4, 1), B(0, 3) en C(5, 5).'], type: 'grafiek', g: R(6, 6, {oorsprong: 'O'}), pts: [[4, 1], [0, 3], [5, 5]], namen: ['A', 'B', 'C'], min: 3, geenLijn: true, lijnTool: true, hint: [], uitleg: ['A: 4 naar rechts en 1 omhoog.', 'B(0, 3) ligt op de verticale as.', 'C: 5 naar rechts en 5 omhoog.']},
   {id: 't5', nr: '5', deel: '', ctx: 'tVert', dom: DT, vraag: ['Welk punt ligt op de verticale as?'], type: 'mk', opties: ['A(0, 6)', 'B(6, 0)', 'C(6, 6)'], ans: 0, hint: [], uitleg: ['Op de verticale as is het eerste getal 0.', 'Dat is (0, 6).']},
   {id: 't6', nr: '6', deel: '', ctx: 'tC', dom: DT, vraag: ['Vul in.'], type: 'stappen', velden: [{tpl: 'Voor C(5, 3) ga je vanaf O {} hokjes naar rechts en {} hokjes omhoog.', ans: [5, 3]}, {tpl: 'De oorsprong O heeft de coördinaten ({}, {})', ans: [0, 0]}], hint: [], uitleg: ['C(5, 3): 5 naar rechts en 3 omhoog.', 'O(0, 0).']},
   {id: 't7', nr: '7', deel: '', ctx: 'tTemp', dom: DT, vraag: ['Hoe warm was het om 6 uur?'], type: 'stappen', velden: [{tpl: 'Om 6 uur was het {} °C', ans: [5]}], hint: [], uitleg: ['Zoek 6 op de horizontale as. Ga omhoog en dan naar links.', 'Om 6 uur was het 5 °C.']},
@@ -1491,7 +1493,7 @@ SECTIES.push(
    uitleg: ['a: D(1, 5).', 'b: E ligt 3 hokjes rechts van A: E(4, 1).', 'c: M ligt 2 hokjes boven E: M(4, 3).']},
 
   {id: 'kAU2', nr: 'U2', deel: '', ctx: 'leeg', dom: KDA, route: ['u'], vraag: ['Punt R ligt precies in het midden tussen P(1, 2) en Q(5, 2).', '', 'Teken punt R.', 'Klik op het rooster.'], type: 'grafiek',
-   g: R(6, 4, {oorsprong: 'O'}), letters: [[1, 2, 'P'], [5, 2, 'Q']], pts: [[3, 2]], namen: ['R'], min: 1, geenLijn: true, eind: 'WI/K/3.3 (KB) · een aanpak bedenken met coördinaten · kerndoel 14',
+   g: R(6, 4, {oorsprong: 'O'}), letters: [[1, 2, 'P'], [5, 2, 'Q']], pts: [[3, 2]], namen: ['R'], min: 1, geenLijn: true, lijnTool: true, eind: 'WI/K/3.3 (KB) · een aanpak bedenken met coördinaten · kerndoel 14',
    hint: ['P en Q liggen even hoog: allebei op 2.', 'Van P naar Q is 4 hokjes. De helft is 2 hokjes.', '1 + 2 = 3'],
    uitleg: ['Van P naar Q is 4 hokjes. De helft is 2.', 'R ligt 2 hokjes rechts van P: R(3, 2).']},
 
@@ -1514,13 +1516,13 @@ SECTIES.push(
    uitleg: ['Horizontaal: 1 tot en met 8.', 'Verticaal: 1 tot en met 6.', 'Het snijpunt heet de oorsprong O.']},
 
   {id: 'kB2', nr: '2', deel: '', ctx: 'leeg', dom: KDB, vraag: ['Teken de punten A(3, 2), B(6, 0), C(0, 4), D(5, 5) en E(1,5; 3).', 'Klik op het rooster.'], type: 'grafiek',
-   g: R(7, 6, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[3, 2], [6, 0], [0, 4], [5, 5], [1.5, 3]], namen: ['A', 'B', 'C', 'D', 'E'], min: 5, geenLijn: true,
+   g: R(7, 6, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[3, 2], [6, 0], [0, 4], [5, 5], [1.5, 3]], namen: ['A', 'B', 'C', 'D', 'E'], min: 5, geenLijn: true, lijnTool: true,
    hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'B ligt op de horizontale as. C ligt op de verticale as.', 'E ligt tussen 1 en 2 in.'],
    uitleg: ['A(3, 2), B(6, 0), C(0, 4), D(5, 5) en E(1,5; 3).', 'E ligt precies tussen twee roosterlijnen.']},
 
-  {id: 'kB3', nr: '3', deel: '', ctx: 'leeg', dom: KDB, vraag: ['Teken de punten A(1, 1), B(5, 1), C(6, 4) en D(2, 4).', 'Klik ze in deze volgorde aan.', 'De app verbindt A met B, B met C, C met D en D met A.'], type: 'grafiek',
-   g: R(7, 5, {oorsprong: 'O'}), pts: [[1, 1], [5, 1], [6, 4], [2, 4]], namen: ['A', 'B', 'C', 'D'], min: 4, volgorde: 'klik', sluit: true,
-   hint: ['A(1, 1): 1 naar rechts en 1 omhoog.', 'Klik eerst A, dan B, dan C en dan D.'],
+  {id: 'kB3', nr: '3', deel: '', ctx: 'leeg', dom: KDB, vraag: ['Teken de punten A(1, 1), B(5, 1), C(6, 4) en D(2, 4).', 'Teken daarna zelf de lijnen.', 'Verbind A met B, B met C, C met D en D met A.', 'Klik op 📏 Lijn tekenen. Klik dan op het beginpunt en het eindpunt van een lijn.'], type: 'grafiek',
+   g: R(7, 5, {oorsprong: 'O'}), pts: [[1, 1], [5, 1], [6, 4], [2, 4]], namen: ['A', 'B', 'C', 'D'], min: 4, geenLijn: true, lijnTool: true, lijnenNodig: rand([[1, 1], [5, 1], [6, 4], [2, 4]]),
+   hint: ['A(1, 1): 1 naar rechts en 1 omhoog.', 'Teken met 📏 de lijnen: A naar B, B naar C, C naar D en D naar A.'],
    uitleg: ['A(1, 1), B(5, 1), C(6, 4) en D(2, 4).', 'Je krijgt een scheve rechthoek: een parallellogram.']},
 
   {id: 'kBO4', nr: 'O4', deel: '', ctx: 'kbO4', dom: KDB, route: ['o'], vraag: ['Hoe kom je bij punt P(5; 2,5)?', 'Vul elke regel in.'], type: 'stappen',
@@ -1535,8 +1537,8 @@ SECTIES.push(
    hint: ['Denk aan de glazenwasser: eerst opzij naar het goede raam, dan pas omhoog.', 'Het snijpunt is het punt waar de twee lijnen elkaar kruisen.', 'Ga vanaf het snijpunt recht naar beneden en recht naar links.'],
    uitleg: ['a: A(1, 1) en D(7, 2).', 'b: de lijnen kruisen elkaar in S(5, 3).']},
 
-  {id: 'kB5', nr: '5', deel: '', ctx: 'leeg', dom: KDB, route: ['o', 'd'], vraag: ['Teken de punten P(0, 1), Q(2, 2), R(4, 3) en S(6, 4).', 'Klik ze in deze volgorde aan.', 'De app tekent een lijn door de punten.'], type: 'grafiek',
-   g: R(8, 6, {oorsprong: 'O'}), pts: [[0, 1], [2, 2], [4, 3], [6, 4]], namen: ['P', 'Q', 'R', 'S'], min: 4, volgorde: 'klik',
+  {id: 'kB5', nr: '5', deel: '', ctx: 'leeg', dom: KDB, route: ['o', 'd'], vraag: ['Teken de punten P(0, 1), Q(2, 2), R(4, 3) en S(6, 4).', 'Teken daarna zelf één rechte lijn door de punten.', 'Klik op 📏 Lijn tekenen. Klik dan op P en daarna op S.'], type: 'grafiek',
+   g: R(8, 6, {oorsprong: 'O'}), pts: [[0, 1], [2, 2], [4, 3], [6, 4]], namen: ['P', 'Q', 'R', 'S'], min: 4, geenLijn: true, lijnTool: true, lijnenNodig: [[[0, 1], [6, 4]]],
    hint: ['P(0, 1) ligt op de verticale as.', 'Bij elk volgend punt ga je 2 naar rechts en 1 omhoog.'],
    uitleg: ['P(0, 1), Q(2, 2), R(4, 3) en S(6, 4).', 'De punten liggen op één rechte lijn.']},
 
@@ -1547,7 +1549,7 @@ SECTIES.push(
    uitleg: ['a: na S(6, 4) komt (8, 5). Dat ligt op de lijn.', 'b: tussen Q(2, 2) en R(4, 3) ligt (3; 2,5).']},
 
   {id: 'kBU1', nr: 'U1', deel: '', ctx: 'leeg', dom: KDB, route: ['u'], vraag: ['Lijn k gaat door A(0, 1) en B(4, 3).', 'Lijn m is evenwijdig aan lijn k en gaat door C(0, 4).', '', 'Teken de punten van lijn m met eerste coördinaat 2 en 4.'], type: 'grafiek',
-   g: R(6, 7, {oorsprong: 'O'}), vormen: [{pts: [[0, 1], [6, 4]], dicht: false}], letters: [[0, 1, 'A', 9, 14], [4, 3, 'B'], [0, 4, 'C', 9, -8]], pts: [[2, 5], [4, 6]], namen: ['D', 'E'], min: 2, geenLijn: true, eind: 'WI/K/6.3 (KB) · evenwijdige lijnen · kerndoel 13',
+   g: R(6, 7, {oorsprong: 'O'}), vormen: [{pts: [[0, 1], [6, 4]], dicht: false}], letters: [[0, 1, 'A', 9, 14], [4, 3, 'B'], [0, 4, 'C', 9, -8]], pts: [[2, 5], [4, 6]], namen: ['D', 'E'], min: 2, geenLijn: true, lijnTool: true, eind: 'WI/K/6.3 (KB) · evenwijdige lijnen · kerndoel 13',
    hint: ['Evenwijdige lijnen lopen even schuin. Ze snijden elkaar nooit.', 'Lijn k gaat steeds 2 naar rechts en 1 omhoog.', 'Begin bij C(0, 4) en doe hetzelfde.'],
    uitleg: ['Lijn k: 2 naar rechts en 1 omhoog.', 'Lijn m begint bij C(0, 4). Dan (2, 5) en (4, 6).']},
 
@@ -1556,10 +1558,10 @@ SECTIES.push(
    hint: ['D ligt recht boven A.', 'Het snijpunt van de diagonalen ligt precies in het midden van de rechthoek.', 'Het midden tussen 1 en 6 is 3,5. Het midden tussen 1 en 4 is 2,5.'],
    uitleg: ['D(1, 4).', 'M ligt in het midden: M(3,5; 2,5).']},
 
-  {id: 'kBL', nr: 'L', deel: '', ctx: 'leeg', dom: KDB, route: ['o', 'd', 'u'], vraag: ['Leerdoel: je kunt punten tekenen, ook met kommagetallen.', '', 'Teken de punten A(2, 3), B(0, 1), C(4,5; 2) en D(5, 0).'], type: 'grafiek',
-   g: R(6, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[2, 3], [0, 1], [4.5, 2], [5, 0]], namen: ['A', 'B', 'C', 'D'], min: 4, geenLijn: true,
+  {id: 'kBL', nr: 'L', deel: '', ctx: 'leeg', dom: KDB, route: ['o', 'd', 'u'], vraag: ['Leerdoel: je kunt punten tekenen, ook met kommagetallen.', '', 'Teken de punten A(2, 3), B(0, 1), C(4,5; 2) en D(5, 1).'], type: 'grafiek',
+   g: R(6, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[2, 3], [0, 1], [4.5, 2], [5, 1]], namen: ['A', 'B', 'C', 'D'], min: 4, geenLijn: true, lijnTool: true,
    hint: ['Begin bij O. Denk aan de glazenwasser: eerst naar rechts, dan pas omhoog.', 'C ligt tussen 4 en 5 in.'],
-   uitleg: ['A(2, 3), B(0, 1), C(4,5; 2) en D(5, 0).']}
+   uitleg: ['A(2, 3), B(0, 1), C(4,5; 2) en D(5, 1).']}
  ]},
 
  /* ---------- KADER LEVEL 3 · § 4.3 ---------- */
@@ -1802,7 +1804,7 @@ TOETS_BRON.push(
   {id: 'kt1', nr: '1', deel: '', ctx: 'ktA', dom: KT, niveau: ['k'], vraag: ['Schrijf de coördinaten van A en B op.'], type: 'stappen', velden: [{tpl: 'A({}; {})', ans: [2, 3.5]}, {tpl: 'B({}; {})', ans: [5, 1]}], hint: [], uitleg: ['A(2; 3,5) en B(5; 1).']},
   {id: 'kt2', nr: '2', deel: '', ctx: 'ktRooster', dom: KT, niveau: ['k'], vraag: ['Welk punt is geen roosterpunt?'], type: 'mk', opties: ['A(4; 2,5)', 'B(4, 2)', 'C(0, 3)'], ans: 0, hint: [], uitleg: ['Een roosterpunt heeft alleen hele getallen.', '2,5 is geen heel getal.']},
   {id: 'kt3', nr: '3', deel: '', ctx: 'ktHor', dom: KT, niveau: ['k'], vraag: ['Welk punt ligt op de horizontale as?'], type: 'mk', opties: ['A(0; 1,5)', 'B(1,5; 0)', 'C(1,5; 1,5)'], ans: 1, hint: [], uitleg: ['Op de horizontale as is de tweede coördinaat 0.', 'Dat is (1,5; 0).']},
-  {id: 'kt4', nr: '4', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['Teken de punten A(3, 1), B(0, 4) en C(4,5; 3).'], type: 'grafiek', g: R(6, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[3, 1], [0, 4], [4.5, 3]], namen: ['A', 'B', 'C'], min: 3, geenLijn: true, hint: [], uitleg: ['A: 3 naar rechts en 1 omhoog.', 'B(0, 4) ligt op de verticale as.', 'C: 4,5 naar rechts en 3 omhoog.']},
+  {id: 'kt4', nr: '4', deel: '', ctx: 't0', dom: KT, niveau: ['k'], vraag: ['Teken de punten A(3, 1), B(0, 4) en C(4,5; 3).'], type: 'grafiek', g: R(6, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), pts: [[3, 1], [0, 4], [4.5, 3]], namen: ['A', 'B', 'C'], min: 3, geenLijn: true, lijnTool: true, hint: [], uitleg: ['A: 3 naar rechts en 1 omhoog.', 'B(0, 4) ligt op de verticale as.', 'C: 4,5 naar rechts en 3 omhoog.']},
   {id: 'kt5', nr: '5', deel: '', ctx: 'ktLijn', dom: KT, niveau: ['k'], vraag: ['Schrijf de coördinaten van S op.'], type: 'stappen', velden: [{tpl: 'S({}, {})', ans: [4, 3]}], hint: [], uitleg: ['De lijnen kruisen elkaar in S(4, 3).']},
   {id: 'kt6', nr: '6', deel: '', ctx: 'ktRecht', dom: KT, niveau: ['k'], vraag: ['Hoekpunt D ontbreekt nog.', 'Welke coördinaten heeft D?'], type: 'stappen', velden: [{tpl: 'D({}, {})', ans: [1, 4]}], hint: [], uitleg: ['D ligt recht boven A en even hoog als C.', 'D(1, 4).']},
   {id: 'kt7', nr: '7', deel: '', ctx: 'ktTemp', dom: KT, niveau: ['k'], vraag: ['Hoe warm was het om 12 uur?'], type: 'stappen', velden: [{tpl: 'Om 12 uur was het {} °C', ans: [18]}], hint: [], uitleg: ['Zoek 12 op de horizontale as. Ga omhoog en dan naar links.', 'Om 12 uur was het 18 °C.']},
@@ -1998,7 +2000,7 @@ function toonVraag(it){
       <div class="graf-knoppen">
         <button class="knop licht gum" id="gum" type="button" aria-pressed="false" title="Gum: haal één punt weg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="vul" d="M16.2 3.6a2 2 0 0 1 2.8 0l3.4 3.4a2 2 0 0 1 0 2.8L12 20.2H7.4L2.6 15.4a2 2 0 0 1 0-2.8z" fill="#E924D5"/><path d="M9 9.2l6.2 6.2" stroke="#5E0696" stroke-width="2"/><path d="M13 20.2h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Gum</span></button>
         <button class="knop licht" id="wis" type="button">Alles wissen</button>${it.lijnTool ? '<button class="knop licht" id="lijnKnop" type="button" aria-pressed="false">📏 <span>Lijn tekenen</span></button><button class="knop licht" id="lijnWis" type="button">Lijnen wissen</button>' : ''}
-      </div>${it.lijnTool ? '<div class="graf-uitleg">Wil je een hulplijn? Klik op 📏 Lijn tekenen. Klik dan op het beginpunt en het eindpunt.</div>' : ''}`);
+      </div>${it.lijnTool ? '<div class="graf-uitleg">Een lijn nodig? Klik op 📏 Lijn tekenen. Klik dan op het beginpunt en het eindpunt.</div>' : ''}`);
     const zetGum = aan => { gumAan = aan; const g = $('#gum'); g.setAttribute('aria-pressed', aan); g.querySelector('span').textContent = aan ? 'Gum aan' : 'Gum'; svg.classList.toggle('gum-aan', aan);
       $('#puntMelding').textContent = aan ? 'De gum staat aan. Klik op het punt dat weg moet.' : ''; };
     $('#gum').onclick = () => { if (s.opgelost) return; zetGum(!gumAan); };
@@ -2293,6 +2295,12 @@ function controleer(it){
     goed = pts.length >= it.min && fout.length === 0;
     if (!goed && !leeg) cat = `Punt ligt niet op de goede plek (${fout.map(p => '(' + p.join('; ').replace(/\./g, ',') + ')').join(' ').replace(/-/g, '−')})`;
     if (!goed && !leeg && !fout.length && it.pts) cat = '', schrijf = `Je mist nog ${it.min - pts.length} ${it.min - pts.length === 1 ? 'punt' : 'punten'}${it.bron ? ' uit de tabel' : ''}.`;
+    }
+    if (goed && it.lijnenNodig){ const L = s.lijnen || [];
+      const op = (l, p) => { const [a, b] = l, kr = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+        return Math.abs(kr) < 1e-9 && p[0] >= Math.min(a[0], b[0]) - 1e-9 && p[0] <= Math.max(a[0], b[0]) + 1e-9 && p[1] >= Math.min(a[1], b[1]) - 1e-9 && p[1] <= Math.max(a[1], b[1]) + 1e-9; };
+      const mist = it.lijnenNodig.filter(([a, b]) => !L.some(l => op(l, a) && op(l, b)));
+      if (mist.length){ goed = false; cat = ''; schrijf = mist.length === it.lijnenNodig.length ? 'Je punten staan goed. Teken nu de lijnen met 📏 Lijn tekenen.' : `Je punten staan goed. Er ${mist.length === 1 ? 'mist nog 1 lijn' : 'missen nog ' + mist.length + ' lijnen'}.`; }
     }
   }
   else if (it.type === 'kleur'){
@@ -4266,7 +4274,7 @@ function vetBegrippen(){
   if (window.APP_CONFIG){ window.APP_CONFIG.SUPABASE_URL = ''; window.APP_CONFIG.SUPABASE_ANON_KEY = ''; }
   wolkLater = function(){}; wolkNu = function(){};
   const FOUT_KEY = OPSLAG + '-fouten';
-  const D = {route: localStorage.getItem(OPSLAG + '-route') || 'alle', open: localStorage.getItem(OPSLAG + '-paneel') !== 'dicht'};
+  const D = {route: localStorage.getItem(OPSLAG + '-route') || 'alle', open: localStorage.getItem(OPSLAG + '-paneel') === 'open'};
   const fouten = () => { try { return JSON.parse(localStorage.getItem(FOUT_KEY)) || {}; } catch (e) { return {}; } };
   const zetFouten = f => localStorage.setItem(FOUT_KEY, JSON.stringify(f));
 
@@ -4304,6 +4312,7 @@ function vetBegrippen(){
       [].concat(it.ans).forEach(k => { const o = document.querySelector('.optie[data-k="' + k + '"]'); if (o && !o.classList.contains('gekozen')) o.click(); });
     } else if (it.type === 'grafiek'){
       const svg = document.querySelector('#links svg.graf'), vang = svg && svg.querySelector('rect.klik'); if (!vang) return;
+      if (it.lijnenNodig){ const st0 = S.items[it.id] || st(it.id); st0.lijnen = it.lijnenNodig.map(l => l.map(p => p.slice())); }
       it.pts.forEach(([x, y]) => { const pt = svg.createSVGPoint(); pt.x = svg._X(x); pt.y = svg._Y(y); const q = pt.matrixTransform(svg.getScreenCTM());
         vang.dispatchEvent(new MouseEvent('click', {clientX: q.x, clientY: q.y, bubbles: true})); });
     } else if (it.type === 'kleur'){
