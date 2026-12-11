@@ -666,6 +666,10 @@ function maakGrafiek(cfg, opties = {}){
       } else if (!opties.geenLijn && pts.length >= 2){
         lijn(rechtPad([pts[0], pts[pts.length - 1]], X, Y));
       }
+      // hulplijnen die de leerling zelf trekt (worden niet nagekeken)
+      if (opties.hulpLijnen){ opties.hulpLijnen().forEach(([a, b]) => { const ln = document.createElementNS(ns, 'line');
+        Object.entries({x1: X(a[0]), y1: Y(a[1]), x2: X(b[0]), y2: Y(b[1]), stroke: '#1F9BB0', 'stroke-width': 3, 'stroke-linecap': 'round'}).forEach(([k, v]) => ln.setAttribute(k, v)); laag.appendChild(ln); });
+        if (lijnStart){ const c = document.createElementNS(ns, 'circle'); Object.entries({cx: X(lijnStart[0]), cy: Y(lijnStart[1]), r: 9, fill: 'none', stroke: '#1F9BB0', 'stroke-width': 3}).forEach(([k, v]) => c.setAttribute(k, v)); laag.appendChild(c); } }
       pts.forEach(([px, py]) => { const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', X(px)); c.setAttribute('cy', Y(py)); c.setAttribute('r', 7); c.setAttribute('fill', opties.kleurPunt ? opties.kleurPunt(px, py) : '#5E0696'); laag.appendChild(c);
         const naam = opties.naamPunt ? opties.naamPunt(px, py) : '';
         if (naam){ const t = document.createElementNS(ns, 'text'); t.setAttribute('x', X(px) + 9); t.setAttribute('y', Y(py) + 20); t.setAttribute('font-size', 16); t.setAttribute('font-style', 'italic'); t.setAttribute('font-weight', 700); t.setAttribute('fill', '#16965A'); t.setAttribute('font-family', 'Montserrat'); t.textContent = naam; laag.appendChild(t); } });
@@ -678,11 +682,18 @@ function maakGrafiek(cfg, opties = {}){
       else { if (i >= 0) pts.splice(i, 1); else pts.push([px, py]); }
       teken(); opties.bijWijziging && opties.bijWijziging();
     };
+    let lijnStart = null;
     vang.addEventListener('click', ev => {
       if (opties.slot && opties.slot()) return;
-      const p = naarPunt(ev); if (!p) return; wissel(p[0], p[1]); toonSpook(opties.gum && opties.gum() ? null : p);
+      const p = naarPunt(ev); if (!p) return;
+      if (opties.lijnModus && opties.lijnModus()){ const meld = opties.melding || (() => {});
+        if (!lijnStart){ lijnStart = p; meld('Klik nu op het eindpunt van de lijn.'); }
+        else if (lijnStart[0] === p[0] && lijnStart[1] === p[1]){ lijnStart = null; meld('Lijn gestopt. Klik op een beginpunt.'); }
+        else { opties.hulpLijnen().push([lijnStart, p]); lijnStart = null; meld('Lijn getekend. Klik op een beginpunt voor een nieuwe lijn.'); opties.bijWijziging && opties.bijWijziging(); }
+        teken(); return; }
+      wissel(p[0], p[1]); toonSpook(opties.gum && opties.gum() ? null : p);
     });
-    svg._teken = teken; svg._wissel = wissel; svg._snap = [snx, sny]; teken();
+    svg._teken = teken; svg._wissel = wissel; svg._lijnStop = () => { lijnStart = null; teken(); }; svg._snap = [snx, sny]; teken();
   }
   svg._X = X; svg._Y = Y; svg._W = W; svg._H = H; svg._as = [ax, ay];
   return svg;
@@ -1541,7 +1552,7 @@ SECTIES.push(
    uitleg: ['Lijn k: 2 naar rechts en 1 omhoog.', 'Lijn m begint bij C(0, 4). Dan (2, 5) en (4, 6).']},
 
   {id: 'kBU2', nr: 'U2', deel: '', ctx: 'leeg', dom: KDB, route: ['u'], vraag: ['ABCD is een rechthoek met A(1, 1), B(6, 1) en C(6, 4).', '', 'Teken punt D.', 'Teken ook punt M: het snijpunt van de diagonalen AC en BD.'], type: 'grafiek',
-   g: R(7, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), letters: [[1, 1, 'A', -20, 20], [6, 1, 'B'], [6, 4, 'C']], pts: [[1, 4], [3.5, 2.5]], namen: ['D', 'M'], min: 2, geenLijn: true, eind: 'WI/K/3.3 (KB) · een aanpak bedenken met coördinaten · kerndoel 14',
+   g: R(7, 5, {oorsprong: 'O', snapX: 0.5, snapY: 0.5}), letters: [[1, 1, 'A', -20, 20], [6, 1, 'B'], [6, 4, 'C']], pts: [[1, 4], [3.5, 2.5]], namen: ['D', 'M'], min: 2, geenLijn: true, lijnTool: true, eind: 'WI/K/3.3 (KB) · een aanpak bedenken met coördinaten · kerndoel 14',
    hint: ['D ligt recht boven A.', 'Het snijpunt van de diagonalen ligt precies in het midden van de rechthoek.', 'Het midden tussen 1 en 6 is 3,5. Het midden tussen 1 en 4 is 2,5.'],
    uitleg: ['D(1, 4).', 'M ligt in het midden: M(3,5; 2,5).']},
 
@@ -1972,8 +1983,9 @@ function toonVraag(it){
   if (it.type === 'grafiek'){
     s.invoer = s.invoer || [];
     const toetsFout = it.toets && S.toetsKlaar && s.opgelost && !s.toetsGoed;
-    let gumAan = false;
+    let gumAan = false, lijnAan = false;
     const svg = maakGrafiek(it.g, {interactief: true, punt: () => s.invoer, slot: () => s.opgelost, bijWijziging: bewaar,
+      hulpLijnen: it.lijnTool ? () => (s.lijnen = s.lijnen || []) : null, lijnModus: () => lijnAan,
       gum: () => gumAan, melding: t => { const m = document.getElementById('puntMelding'); if (m) m.textContent = t; }, volgorde: it.volgorde,
       glad: it.glad, sluit: it.sluit, geenLijn: it.geenLijn, orde: it.pts, letters: it.letters, cirkels: it.cirkels, vormen: it.vormen,
       naamPunt: (x, y) => { if (!it.namen || !s.opgelost || (it.toets && !(S.toetsKlaar && s.toetsGoed))) return ''; const k = (it.pts || []).findIndex(q => q[0] === x && q[1] === y); return k >= 0 ? (it.namen[k] || '') : ''; },
@@ -1985,12 +1997,19 @@ function toonVraag(it){
       <div class="graf-uitleg" id="puntMelding" role="status"></div>
       <div class="graf-knoppen">
         <button class="knop licht gum" id="gum" type="button" aria-pressed="false" title="Gum: haal één punt weg"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="vul" d="M16.2 3.6a2 2 0 0 1 2.8 0l3.4 3.4a2 2 0 0 1 0 2.8L12 20.2H7.4L2.6 15.4a2 2 0 0 1 0-2.8z" fill="#E924D5"/><path d="M9 9.2l6.2 6.2" stroke="#5E0696" stroke-width="2"/><path d="M13 20.2h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Gum</span></button>
-        <button class="knop licht" id="wis" type="button">Alles wissen</button>
-      </div>`);
+        <button class="knop licht" id="wis" type="button">Alles wissen</button>${it.lijnTool ? '<button class="knop licht" id="lijnKnop" type="button" aria-pressed="false">📏 <span>Lijn tekenen</span></button><button class="knop licht" id="lijnWis" type="button">Lijnen wissen</button>' : ''}
+      </div>${it.lijnTool ? '<div class="graf-uitleg">Wil je een hulplijn? Klik op 📏 Lijn tekenen. Klik dan op het beginpunt en het eindpunt.</div>' : ''}`);
     const zetGum = aan => { gumAan = aan; const g = $('#gum'); g.setAttribute('aria-pressed', aan); g.querySelector('span').textContent = aan ? 'Gum aan' : 'Gum'; svg.classList.toggle('gum-aan', aan);
       $('#puntMelding').textContent = aan ? 'De gum staat aan. Klik op het punt dat weg moet.' : ''; };
     $('#gum').onclick = () => { if (s.opgelost) return; zetGum(!gumAan); };
     $('#wis').onclick = () => { if (s.opgelost) return; s.invoer.length = 0; svg._teken(); bewaar(); zetGum(false); };
+    if (it.lijnTool){ const lk = $('#lijnKnop');
+      const zetLijn = aan => { lijnAan = aan; lk.setAttribute('aria-pressed', aan); lk.querySelector('span').textContent = aan ? 'Lijn tekenen aan' : 'Lijn tekenen'; svg._lijnStop();
+        $('#puntMelding').textContent = aan ? 'Klik op het beginpunt van de lijn.' : ''; };
+      lk.onclick = () => { if (s.opgelost) return; if (gumAan) zetGum(false); zetLijn(!lijnAan); };
+      $('#gum').addEventListener('click', () => { if (lijnAan) zetLijn(false); });
+      $('#lijnWis').onclick = () => { s.lijnen = []; svg._lijnStop(); bewaar(); };
+      if (s.opgelost){ lk.disabled = true; } }
     if (s.opgelost){ $('#gum').disabled = true; $('#wis').disabled = true; }
     if (it.bron) toonBronTabellen(it);
   } else if (it.type === 'kleur'){
