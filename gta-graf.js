@@ -346,7 +346,7 @@ function tekenTank() {
       <button type="button" class="btn-sec" onclick="spreek((TQ.tekst||[]).concat([TQ.vraag]).join('. '))">🔊 Lees voor</button>
     </div>
     <div id="tankFeedback" class="feedback"></div>
-    <p class="klein" id="tankTeller" style="margin-top:8px">Goed in één keer: +${ENERGIE_GOED}% energie · na een hint of 2e poging: +${ENERGIE_LATER}% · vandaag ${t.goed} van ${t.gemaakt} goed</p>`;
+    <p class="klein" id="tankTeller" style="margin-top:8px">Goed in één keer: +${ENERGIE_GOED}% energie en +3 🪙 · na een hint of 2e poging: +${ENERGIE_LATER}% en +1 🪙 · vandaag ${t.goed} van ${t.gemaakt} goed</p>`;
   koppelInvoer("tq", controleerTank);
 }
 function tankVerder() {
@@ -365,7 +365,8 @@ function controleerTank() {
     S.energie = Math.min(100, (S.energie || 0) + erbij);
     t.gemaakt++; t.goed++; s.gemaakt++; s.goed++; if (eersteKeer) { t.inEens++; s.inEens++; }
     logTank(q, v, true);
-    fb.className = "feedback goed"; fb.innerHTML = `✅ <strong>Goed! +${erbij}% energie.</strong> ${esc(q.uitleg || "")}`;
+    const munt = vraagGemaakt(q.sec, eersteKeer, false);
+    fb.className = "feedback goed"; fb.innerHTML = `✅ <strong>Goed! +${erbij}% energie.</strong>${muntTekst(munt, false)} ${esc(q.uitleg || "")}`;
     if (window.Stad) Stad.energieBijgewerkt(erbij);
     updateHud(); bewaar();
     const vol = S.energie >= 100;

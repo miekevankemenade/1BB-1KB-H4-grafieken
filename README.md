@@ -22,3 +22,10 @@ Leerlingenlink: https://miekevankemenade.github.io/1BB-1KB-H4-grafieken/gta.html
 - Samen rijden per klas, voortgangscode, rekenmachine naast de opdracht en kopieerknop voor Forms werken zoals in GTA Prijsjacht.
 
 Bestanden: `gta.js` (missies, opslaan, toets), `gta-graf.js` (grafieken en vragen, oplaadstation), `gta-garage.js` (winkel), `gta3d.js` (3D-stad), `config.js` (Supabase).
+
+## 60 vragen per leerling
+- Elke leerling moet **60 vragen** maken in de missies. De teller staat bovenin (📝 23/60); op docent.html staat hij in de kolom "Opdrachten af".
+- Wat meetelt: klas 1 alle opdrachten in de missies (rijden naar een punt en vragen beantwoorden; de 20 missies samen hebben er minstens 64). Klas 2: de verplichte som bij elke winkel en de hoofdvraag van elke missie (4 per missie).
+- Energie- en checkpointvragen tellen niet mee voor de 60.
+- **De eindtoets gaat pas open na 60 vragen.**
+- **Munten per goed antwoord:** missievraag in één keer goed +5 🪙, anders +2 🪙; energie- of checkpointvraag +3 / +1 🪙. Daarbovenop blijft de missiebeloning.

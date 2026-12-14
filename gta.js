@@ -260,7 +260,7 @@ function nieuweStaat(naam, klas, niv, proef) {
     start: new Date().toISOString(), huidig: 0, items: {}, bonus: 0, gevonden: 0,
     game: { munten: 0, verdiend: 0, reeks: 0, beste: 0, badges: {}, gekocht: [], levels: {}, straffen: 0 },
     wanted: 0, kleur: "#F8FAFC", auto: null,
-    aantalVragen: 20, aantalToets: 15, toetsKlaar: false, toetsOpgeslagen: false
+    aantalVragen: 60, vragenDoel: 60, vragen: { totaal: 0, inEens: 0, soort: {} }, aantalToets: 15, toetsKlaar: false, toetsOpgeslagen: false
   };
 }
 const N = () => (S && S.niveau) || "b";
@@ -383,6 +383,29 @@ const huidigOpen = () => wijkOpen(missie().wijk);
 function eersteOpen() { const i = MISSIES.findIndex(m => wijkOpen(m.wijk) && !afgerond(m)); return i < 0 ? 0 : i; }
 const opgelostAantal = () => hoofdMissies().filter(m => S.items[m.id] && S.items[m.id].opgelost).length;
 const TOETS_NODIG = 15;
+/* =============================================================
+   60 VRAGEN: elke leerling maakt minstens 60 vragen in de missies.
+   Elke goede vraag levert munten op (in één keer goed: +5 🪙, anders +2 🪙).
+   Energie- en checkpointvragen geven ook munten (+3 / +1), maar tellen niet mee voor de 60.
+   De eindtoets gaat pas open als de 60 vragen gemaakt zijn.
+   ============================================================= */
+const VRAGEN_DOEL = 60;
+function vraagGemaakt(soort, eersteKeer, telt) {
+  if (!S) return 0;
+  if (!S.vragen) S.vragen = { totaal: 0, inEens: 0, soort: {} };
+  const munt = telt ? (eersteKeer ? 5 : 2) : (eersteKeer ? 3 : 1);
+  S.game.munten += munt; S.game.verdiend += munt; S.game.vraagMunten = (S.game.vraagMunten || 0) + munt;
+  if (telt) {
+    S.vragen.totaal++; if (eersteKeer) S.vragen.inEens++; S.vragen.soort[soort] = (S.vragen.soort[soort] || 0) + 1;
+    if (S.vragen.totaal === VRAGEN_DOEL && !S.proef && window.Stad && Stad.toast) Stad.toast("🏆 60 vragen gemaakt! De Eindbaas-toets is open.");
+  }
+  updateHud(); if (typeof tekenTabs === "function" && telt) tekenTabs();
+  return munt;
+}
+const vragenAantal = () => (S && S.vragen ? S.vragen.totaal : 0);
+const toetsOpen = () => !!S && (S.proef || vragenAantal() >= VRAGEN_DOEL || S.toetsKlaar);
+const muntTekst = (munt, telt) => ` <span class="munt-erbij">+${munt} 🪙</span>${telt ? ` <span class="klein">· 📝 ${vragenAantal()}/${VRAGEN_DOEL} vragen</span>` : ""}`;
+
 function openSecs() { return WIJKEN.filter(w => w.id < 5 && wijkOpen(w.id)).map(w => w.sec); }
 
 function tekenTabs() {
@@ -392,9 +415,9 @@ function tekenTabs() {
     if (w.id === 5 && !open) return `<button class="tab-btn" disabled title="Haal eerst alle 20 missies">🔒 ⭐ Bonus</button>`;
     return `<button class="tab-btn ${act ? "actief" : ""}" ${open ? "" : "disabled"} onclick="kiesWijk(${w.id})" title="${esc(w.sub)}">${open ? "" : "🔒 "}${esc(w.naam)} · ${af}/${w.id === 5 ? ms.length : 4}</button>`;
   }).join("");
-  const kan = S.proef || opgelostAantal() >= TOETS_NODIG || S.toetsKlaar;
+  const kan = toetsOpen();
   const b = $("btnEindtoets");
-  b.textContent = S.toetsKlaar ? "🏆 Eindtoets (ingeleverd)" : kan ? "🏆 Eindtoets (open!)" : `🔒 Eindtoets (${opgelostAantal()}/${TOETS_NODIG} missies goed)`;
+  b.textContent = S.toetsKlaar ? "🏆 Eindtoets (ingeleverd)" : kan ? "🏆 Eindtoets (open!)" : `🔒 Eindtoets (${vragenAantal()}/${VRAGEN_DOEL} vragen)`;
   b.disabled = !kan;
 }
 function kiesWijk(w) {
@@ -457,14 +480,16 @@ function foutGemaakt(tekst) {
   S.wanted = Math.min(5, (S.wanted || 0) + 1); S.game.reeks = 0; Stad.alarm(S.wanted, "🚨 Fout antwoord!");
   updateHud(); bewaar(); return tekst + `<br>🚔 Je hebt ${S.wanted} Wanted-${S.wanted === 1 ? "ster" : "sterren"}. Rijd weg of ga naar SPUIT & WIS.`;
 }
+const eersteKeerStap = x => !x.pogingen.some(p => p.stap === x.stap + 1 && !p.goed) && x.hintStap !== x.stap;
 function controleerStap() {
   const m = missie(), x = item(m.id), st = huidigeStap(), fb = $("feedbackBox");
   if (!st || st.t !== "vraag") return;
   const v = leesInvoer(st.q, "mq"), r = kijkVraag(st.q, v);
   if (r.leeg) { fb.className = "feedback hint"; fb.textContent = r.bericht; return; }
   bewaarTijd();
+  const eersteKeer = eersteKeerStap(x);
   poging(x, !!r.goed, antwTekst(st.q, v), r.cat);
-  if (r.goed) { fb.className = "feedback goed"; fb.innerHTML = `✅ <strong>Goed!</strong> ${esc(st.q.uitleg || "")}`; volgendeStap(); }
+  if (r.goed) { const munt = vraagGemaakt(st.q.sec, eersteKeer, true); fb.className = "feedback goed"; fb.innerHTML = `✅ <strong>Goed!</strong>${muntTekst(munt, true)} ${esc(st.q.uitleg || "")}`; volgendeStap(); }
   else { fb.className = "feedback fout"; fb.innerHTML = foutGemaakt(`❌ <strong>${esc(r.bericht)}</strong>${x.pogingen.filter(p => !p.goed && p.stap === x.stap + 1).length >= 2 ? "<br>Gebruik de 💡 hint als je vastzit." : ""}`); }
   bewaar();
 }
@@ -476,10 +501,12 @@ function hierIsHet(cx, cy) {
   const d = Math.hypot(cx - st.x, cy - st.y), rx = Math.round(cx * 2) / 2, ry = Math.round(cy * 2) / 2, fb = $("feedbackBox");
   bewaarTijd();
   if (d <= 0.3) {
+    const eerste = !x.pogingen.some(p => p.stap === x.stap + 1 && !p.goed) && x.hintStap !== x.stap;
     poging(x, true, plekTekst(m, st.x, st.y)); S.gevonden = (S.gevonden || 0) + 1;
-    fb.className = "feedback goed"; fb.innerHTML = `✅ <strong>Gevonden: ${esc(plekTekst(m, st.x, st.y))}!</strong>`;
+    const munt = vraagGemaakt(m.wijk === 5 ? "bonus" : WIJKEN[m.wijk].sec, eerste, true);
+    fb.className = "feedback goed"; fb.innerHTML = `✅ <strong>Gevonden: ${esc(plekTekst(m, st.x, st.y))}!</strong>${muntTekst(munt, true)}`;
     const laatste = x.stap === m.stappen.length - 1; volgendeStap();
-    return { goed: true, titel: laatste ? "Missie geslaagd" : "Gevonden!", tekst: plekTekst(m, st.x, st.y) };
+    return { goed: true, titel: laatste ? "Missie geslaagd" : "Gevonden!", tekst: plekTekst(m, st.x, st.y) + "  +" + munt + " 🪙" };
   }
   let cat = "Verkeerde plek", tip = `Jij staat nu ongeveer bij ${plekTekst(m, rx, ry)}. Je moet naar ${plekTekst(m, st.x, st.y)}.`;
   if (Math.hypot(cx - st.y, cy - st.x) <= 0.3 && st.x !== st.y) { cat = "x en y omgedraaid"; tip = `Je hebt x en y omgedraaid! Eerst x (naar rechts), dan y (omhoog). Je moet naar ${plekTekst(m, st.x, st.y)}.`; }
@@ -543,7 +570,7 @@ function volgendeMissie() {
   if (volgende < 0) volgende = nieuweBonus();                         // alles af? Dan een nieuwe bonusmissie
   huidig = volgende;
   toonMissie(); tekenTabs(); updateHud(); bewaar();
-  if (!S.proef && opgelostAantal() >= TOETS_NODIG && !S.toetsKlaar && !S.toetsMelding) {
+  if (!S.proef && vragenAantal() >= VRAGEN_DOEL && !S.toetsKlaar && !S.toetsMelding) {
     S.toetsMelding = true;
     const fb = $("feedbackBox"); fb.className = "feedback goed"; fb.innerHTML = "🏆 <strong>De Eindbaas-toets is open!</strong> Klik bovenaan op Eindtoets als je er klaar voor bent.";
   }
@@ -551,6 +578,7 @@ function volgendeMissie() {
 function updateHud() {
   $("hudLeerling").textContent = "👤 " + S.naam + (S.klas ? " · " + S.klas : "") + (S.niveau === "k" ? " · Kader" : " · Basis");
   $("hudBudget").textContent = "📍 Gevonden: " + (S.gevonden || 0);
+  $("hudVragen").textContent = `📝 ${vragenAantal()}/${VRAGEN_DOEL} vragen`; $("hudVragen").classList.toggle("klaar", vragenAantal() >= VRAGEN_DOEL);
   $("hudMunten").textContent = "🪙 " + S.game.munten;
   const pt = MISSIES.reduce((t, m) => t + ((S.items[m.id] && S.items[m.id].punten) || 0), 0);
   $("hudPunten").textContent = `⭐ ${pt} pt`;
@@ -657,7 +685,7 @@ function toetsVragen() {
   TOETSV = { seed: S.seed, niv: N(), v }; return v;
 }
 function openEindtoets() {
-  if (!(S.proef || opgelostAantal() >= TOETS_NODIG || S.toetsKlaar)) return;
+  if (!toetsOpen()) return;
   bewaarTijd();
   $("schermSpel").classList.add("hidden"); $("schermToets").classList.remove("hidden");
   toetsStart = Date.now(); zetRekenmachine("rmPlekToets"); tekenToets(); scrollTo(0, 0);
@@ -721,6 +749,7 @@ async function toetsNaarDocent() {
 function exportTekst() {
   const regels = [`GTA Coördinatenjacht – ${MODULE}`, `Leerling: ${S.naam}`, `Klas: ${S.klas || "-"}`, `Niveau: ${S.niveau === "k" ? "1 Kader (1KB)" : "1 Basis (1BB)"}`,
     `Code: ${S.code || "-"}`, `Datum: ${new Date().toLocaleString("nl-NL")}`, "",
+    `Vragen gemaakt: ${vragenAantal()} van ${VRAGEN_DOEL} (${(S.vragen && S.vragen.inEens) || 0} in één keer goed)`,
     `Missies gehaald: ${opgelostAantal()} van 20${S.bonus ? ` · bonusmissies: ${MISSIES.filter(m => m.wijk === 5 && S.items[m.id] && S.items[m.id].opgelost).length}` : ""}`,
     `Punten missies: ${hoofdMissies().reduce((t, m) => t + ((S.items[m.id] && S.items[m.id].punten) || 0), 0)} van 40`,
     `Punten gevonden: ${S.gevonden || 0} · Munten: ${S.game.munten} · Straffen in het verkeer: ${S.game.straffen || 0}`, ""];
