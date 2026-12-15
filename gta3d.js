@@ -429,7 +429,7 @@ function bouwKaart() {
   g.fillStyle = "#9aa3ab"; g.fillRect(0, 0, N, N);
   const vak = ["#3f4a3a", "#37454f", "#5c5441", "#2c2438"];
   BLOKKEN.forEach(bx => BLOKKEN.forEach(bz => { g.fillStyle = vak[wijkVan(bx, bz)]; g.fillRect(px(bx - 27), px(bz - 27), 54 * s, 54 * s); }));
-  g.fillStyle = "#e2342a"; g.fillRect(px(-284), px(-284), 8 * s, 568 * s); g.fillRect(px(-284), px(276), 568 * s, 8 * s);   // y-as en x-as
+  if (REGELS.assen) { g.fillStyle = "#e2342a"; g.fillRect(px(-284), px(-284), 8 * s, 568 * s); g.fillRect(px(-284), px(276), 568 * s, 8 * s); }   // y-as en x-as
   grondKaart = c;
 }
 function bouwGrond() {
@@ -844,10 +844,11 @@ function updateMensen(dt) {
     if (Math.abs(px - speler.x) > 120 || Math.abs(pz - speler.z) > 120) { p.mesh.visible = false; p.t += p.rv * p.v * dt; return; }
     p.mesh.visible = true;
     const dm = Math.hypot(speler.x - px, speler.z - pz);
+    if (REGELS.aanrijden && omverCheck(p, dm, dt, px, pz)) { p.mesh.position.x = px; p.mesh.position.z = pz; return; }
     if (dm < 7 && Math.abs(speler.v) > 4 && p.ontwijk <= 0) {
       p.ontwijk = 1.0; Geluid.he();
       if (dm < 3.4 && Math.abs(speler.v) > 6) straf("🚶 Je reed iemand aan!");
-      if (Math.abs(speler.v) > 15 && grondY(speler.x, speler.z) > 0) overtreding("🚶 Je scheurde over de stoep, bijna door een voetganger!");
+      if (Math.abs(speler.v) > 15 && grondY(speler.x, speler.z) > 0 && (!REGELS.aanrijden || patrouilles.some(c => Math.hypot(c.x - speler.x, c.z - speler.z) < 60))) overtreding("🚶 Je scheurde over de stoep, bijna door een voetganger!");
       const ax = px - speler.x, az = pz - speler.z, n = Math.hypot(ax, az) || 1; p.sx = ax / n * 5; p.sz = az / n * 5;
     }
     if (p.ontwijk > 0) { p.ontwijk -= dt; p.ox += p.sx * dt * 0.8; p.oz += p.sz * dt * 0.8; p.mesh.position.y = STOEP + Math.sin(Math.max(0, p.ontwijk) * Math.PI) * 0.9; }
@@ -859,6 +860,26 @@ function updateMensen(dt) {
   });
 }
 
+/* GTA-regels (4BB): een voetganger die je raakt, vliegt omver, blijft even liggen en staat weer op.
+   Ziet de politie het? Dan krijg je een Wanted-ster. */
+function omverCheck(p, dm, dt, px, pz) {
+  if (!p.om && dm < 2.8 && Math.abs(speler.v) > 5) {
+    const v = Math.abs(speler.v), n = dm || 1;
+    p.om = 3.2; p.oy = 0; p.vy = 4 + v * 0.25; p.vxo = (px - speler.x) / n * v * 0.5 + speler.vx * 0.35; p.vzo = (pz - speler.z) / n * v * 0.5 + speler.vz * 0.35;
+    Geluid.botsing(Math.min(14, v)); Geluid.he(); speler.v *= 0.9;
+    if (patrouilles.concat(politie).some(c => Math.hypot(c.x - speler.x, c.z - speler.z) < 65)) overtreding("🚓 De politie zag je iemand aanrijden!");
+  }
+  if (!p.om) return false;
+  p.om -= dt;
+  if (p.om > 1.2) {                                                   // vliegen en neerkomen
+    p.vy -= 22 * dt; p.oy = Math.max(0, p.oy + p.vy * dt); if (p.oy === 0) { p.vy = 0; p.vxo *= 0.8; p.vzo *= 0.8; }
+    p.ox += p.vxo * dt; p.oz += p.vzo * dt;
+    p.mesh.rotation.x = Math.min(Math.PI / 2, p.mesh.rotation.x + dt * 9);
+  } else p.mesh.rotation.x = Math.max(0, (p.om / 1.2) * Math.PI / 2);   // weer opstaan
+  p.mesh.position.y = STOEP + p.oy + 0.15;
+  if (p.om <= 0) { p.om = 0; p.mesh.rotation.x = 0; p.oy = 0; }
+  return true;
+}
 /* ---------------- munten, remsporen, vonken ---------------- */
 function plekOpWeg() { const asX = rnd() < 0.5, l = kies(LIJNEN.slice(1, -1)), p = tussen(-260, 260), o = rnd() < 0.5 ? 4 : -4; return asX ? { x: p, z: l + o } : { x: l + o, z: p }; }
 function maakMuntjes(n) {
@@ -1122,6 +1143,7 @@ let overtredingWacht = 0, flitsWacht = 0, politieGemeld = false;
 const STRAF_SEC = 5;
 let strafTijd = 0, strafEind = 0, strafWacht = 0, strafReden = "", inKruispunt = null;
 function straf(reden) {
+  if (!REGELS.straf) return;
   if (strafTijd > 0 || strafWacht > 0 || autopiloot) return;
   strafTijd = STRAF_SEC; strafEind = performance.now() + STRAF_SEC * 1000; strafReden = reden; speler.v = speler.vx = speler.vz = 0; keys = {};
   Geluid.alarm(); Samen.zend({ t: "e", e: "straf" });
@@ -1145,6 +1167,7 @@ function lichtKruispunt(x, z) {
   return null;
 }
 function roodCheck() {
+  if (!REGELS.straf) return;
   const k = lichtKruispunt(speler.x, speler.z);
   if (k !== null && k !== inKruispunt && Math.abs(speler.v) > 4 && !autopiloot) {
     const fase = Math.floor(tijd / 7) % 2, sinds = tijd % 7, langsX = Math.abs(Math.sin(speler.h)) > Math.abs(Math.cos(speler.h));
@@ -1250,6 +1273,10 @@ function gepaktDoorPolitie() {
    y = (280 − wereld-z) / 70  → straten 0 t/m 8 van onder (zuid) naar boven (noord)
    De oorsprong (0, 0) ligt linksonder op de kaart.
    ============================================================= */
+/* Spelregels per spel (config.js → APP_CONFIG.REGELS):
+   assen: de stad is een assenstelsel (klas 1) · straf: 5 s stilstaan bij botsen/aanrijden/rood
+   aanrijden: voetgangers vallen om als je ze raakt (GTA-regels, 4BB) · autoMarker: rijd in de gele cirkel en de stap gaat vanzelf */
+const REGELS = Object.assign({ assen: true, straf: true, aanrijden: false, autoMarker: false }, (window.APP_CONFIG && window.APP_CONFIG.REGELS) || {});
 const WX = c => -280 + 70 * c, WZ = c => 280 - 70 * c, CX = x => (x + 280) / 70, CY = z => (280 - z) / 70;
 const huidigeMissie = () => window.Spel ? Spel.missie() : null;
 const spelDoel = () => (window.Spel && Spel.doel ? Spel.doel() : null);
@@ -1360,6 +1387,7 @@ function maakAssen() {
   statisch(pg, false);
 }
 function zetSchaal() {
+  if (!REGELS.assen) { straatAan = false; return; }
   const sc = (window.Spel && Spel.schaal && Spel.schaal()) || { sx: 1, sy: 1, ex: "", ey: "" };
   for (let n = 0; n <= 8; n++) { zetSpriteTekst(asBorden.x[n], fmt(n * sc.sx), "#fff", "#e2342a", 128, 64); zetSpriteTekst(asBorden.y[n], fmt(n * sc.sy), "#fff", "#e2342a", 128, 64); }
   zetSpriteTekst(asTitels[0], sc.ex ? `x-as (${sc.ex}) →` : "x-as →", "#fff", "#e2342a", 256, 64);
@@ -1398,7 +1426,7 @@ function verversBakens() {
   });
   if (hintGroep) scene.remove(hintGroep); hintGroep = null;
   const d = spelDoel();
-  if (d && d.toon) { hintGroep = maakBaken({ x: d.x, y: d.y, label: "?", kleur: 0xA35EC9 }); scene.add(hintGroep); }
+  if (d && d.toon) { hintGroep = maakBaken({ x: d.x, y: d.y, label: d.label || "?", kleur: d.kleur || 0xA35EC9 }); scene.add(hintGroep); }
 }
 
 /* =============================================================
@@ -1423,7 +1451,7 @@ function tekenMinikaart() {
   if (lijnPts.length > 1) { mg.beginPath(); lijnPts.forEach(([a, b], i) => i ? mg.lineTo(WX(a), WZ(b)) : mg.moveTo(WX(a), WZ(b))); mg.strokeStyle = "#2bf0ff"; mg.lineWidth = 4 / zoom; mg.stroke(); }
   lijnPts.forEach(([a, b]) => stip(WX(a), WZ(b), "#2bf0ff", 5));
   ((window.Spel && Spel.bakens && Spel.bakens()) || []).forEach(b => stip(WX(b.x), WZ(b.y), hexCss(b.kleur || 0xF0C000), 9, b.label));
-  const dd = spelDoel(); if (dd && dd.toon) stip(WX(dd.x), WZ(dd.y), "#A35EC9", 9, "?");
+  const dd = spelDoel(); if (dd && dd.toon) stip(WX(dd.x), WZ(dd.y), dd.kleur ? hexCss(dd.kleur) : "#A35EC9", 9, dd.label || "?");
   stip(GARAGE.x, GARAGE.z, "#72CC72", 8, "€");
   if (cp) stip(cp.x, cp.z, "#3FA9F5", 8, "⚡");
   stip(BUREAU.x, BUREAU.z, "#2a6bff", 7, "P", "#fff");
@@ -1464,7 +1492,7 @@ function updateNav() {
   const e = H("h3dNav"), n = navInstructie(), d = spelDoel();
   if (!n && d) {                                                       // geen route: laat zien waar je heen moet
     e.classList.add("aan"); e.classList.remove("om"); H("h3dNavPijl").textContent = "📍";
-    H("h3dNavWat").innerHTML = `Rijd naar ${d.tekst}<span class="waar">Ben je er? Druk op HIER IS HET (Enter)</span>`; return;
+    H("h3dNavWat").innerHTML = REGELS.autoMarker ? `Rijd naar ${d.tekst}<span class="waar">Rijd de gele cirkel in</span>` : `Rijd naar ${d.tekst}<span class="waar">Ben je er? Druk op HIER IS HET (Enter)</span>`; return;
   }
   if (!n) { e.classList.remove("aan"); return; }
   e.classList.add("aan"); e.classList.toggle("om", n.soort === "om");
@@ -1487,6 +1515,7 @@ function tekenStadkaart() {
   const sc = (window.Spel && Spel.schaal && Spel.schaal()) || { sx: 1, sy: 1, ex: "", ey: "" };
   g.fillStyle = "#16161a"; g.fillRect(0, 0, W, W);
   g.drawImage(grondKaart, px(-HALF), pz(-HALF), 2 * HALF * s, 2 * HALF * s);
+  if (REGELS.assen) {
   // rasterlijnen door elke straat
   g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = 1;
   for (let n = 0; n <= 8; n++) { g.beginPath(); g.moveTo(px(WX(n)), pz(WZ(0))); g.lineTo(px(WX(n)), pz(WZ(8))); g.moveTo(px(WX(0)), pz(WZ(n))); g.lineTo(px(WX(8)), pz(WZ(n))); g.stroke(); }
@@ -1502,6 +1531,7 @@ function tekenStadkaart() {
   g.font = "700 14px Oswald, 'Arial Narrow', sans-serif"; g.fillStyle = "#ff8a80"; g.textAlign = "right"; g.textBaseline = "top"; g.fillText(sc.ex ? `x (${sc.ex})` : "x", px(WX(8) + 30), pz(WZ(0)) + 28);
   g.textAlign = "left"; g.textBaseline = "bottom"; g.fillText(sc.ey ? `y (${sc.ey})` : "y", px(WX(0)) + 10, pz(WZ(8) - 16));
   g.fillStyle = "#F0C000"; g.textAlign = "right"; g.textBaseline = "top"; g.fillText("O", px(WX(0)) - 9, pz(WZ(0)) + 10);
+  }
   if (route.length) {
     g.lineJoin = g.lineCap = "round"; g.beginPath(); g.moveTo(px(speler.x), pz(speler.z)); route.forEach(p => g.lineTo(px(p.x), pz(p.z)));
     g.strokeStyle = "#000"; g.lineWidth = 9; g.stroke(); g.strokeStyle = "#C27BEA"; g.lineWidth = 6; g.stroke();
@@ -1513,7 +1543,7 @@ function tekenStadkaart() {
   stip(GARAGE.x, GARAGE.z, "#6FCF4B", "€"); stip(BUREAU.x, BUREAU.z, "#2a6bff", "P", 9);
   if (cp) stip(cp.x, cp.z, "#3FA9F5", "⚡");
   ((window.Spel && Spel.bakens && Spel.bakens()) || []).forEach(b => stip(WX(b.x), WZ(b.y), hexCss(b.kleur || 0xF0C000), b.label));
-  const dd = spelDoel(); if (dd && dd.toon) { stip(WX(dd.x), WZ(dd.y), "#A35EC9", "?"); g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.arc(px(WX(dd.x)), pz(WZ(dd.y)), 17, 0, 7); g.stroke(); }
+  const dd = spelDoel(); if (dd && dd.toon) { stip(WX(dd.x), WZ(dd.y), dd.kleur ? hexCss(dd.kleur) : "#A35EC9", dd.label || "?"); g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.arc(px(WX(dd.x)), pz(WZ(dd.y)), 17, 0, 7); g.stroke(); }
   Samen.peers.forEach(p => { if (p.auto) stip(p.rx, p.rz, "#fff", (p.info.n || "?")[0], 8); });
   politie.concat(patrouilles).forEach(c2 => stip(c2.x, c2.z, c2.patrouille && !wanted ? "#2a6bff" : "#e2342a", null, 6));
   g.save(); g.translate(px(speler.x), pz(speler.z)); g.rotate(-speler.h + Math.PI);
@@ -1538,7 +1568,7 @@ function updateHud() {
   H("h3dSter").innerHTML = wanted ? `<b>${"★".repeat(wanted)}</b><i>${"★".repeat(5 - wanted)}</i>` : "";
   H("h3dWijk").textContent = THEMA[wijkVan(speler.x, speler.z)].naam;
   if (window.Spel && Spel.hudTekst) H("h3dMissie").innerHTML = Spel.hudTekst();
-  H("h3dHier").style.display = spelDoel() ? "" : "none";
+  H("h3dHier").style.display = spelDoel() && !REGELS.autoMarker ? "" : "none";
   tekenMinikaart();
 }
 const kTmp = new THREE.Color(), vTmp = new THREE.Vector3();
@@ -1812,6 +1842,7 @@ function lus(nu) {
     updatePatrouilles(dt); sirene = updatePolitie(dt); updateStraf(dt); roodCheck();
     bezoekCheck(); checkpointCheck(dt); updatePijl();
     hierWacht -= dt; updateStraatbordjes();
+    if (REGELS.autoMarker) { const d = spelDoel(); if (d && hierWacht <= 0 && Math.hypot(speler.x - WX(d.x), speler.z - WZ(d.y)) < 7) hierIsHet(); }
     if (hintGroep) hintGroep.children[1].rotation.z += dt;
     garageRing.rotation.z -= dt;
     checkSnelheid(dt);
@@ -1847,7 +1878,7 @@ function bouw() {
   zon.shadow.mapSize.set(2048, 2048); const sc = zon.shadow.camera; sc.left = -90; sc.right = 90; sc.top = 90; sc.bottom = -90; sc.near = 10; sc.far = 400; zon.shadow.bias = -0.0004; zon.shadow.normalBias = 0.6;
   materialen(); autoMats(); maakLucht(); bouwKaart(); bouwGrond();
   BLOKKEN.forEach(bx => BLOKKEN.forEach(bz => bouwBlok(bx, bz)));
-  maakAssen();
+  if (REGELS.assen) maakAssen();
   speciaalGebouw(GARAGE, "SPUIT & WIS", kies(MAT.gevel.industrie), "#72CC72", "#000");
   speciaalGebouw(BUREAU, "POLITIE", kies(MAT.gevel.beton), "#0b3d91");
   const vg = new THREE.Group(), vgeo = new THREE.PlaneGeometry(9, 9); vgeo.rotateX(-Math.PI / 2);
@@ -1881,7 +1912,7 @@ window.Stad = {
   nieuweMissie() {
     if (!THREE_OK || !renderer) return;
     if (laatsteWijk === -1) {                                          // eerste keer: start bij de oorsprong, kijkend langs de x-as
-      laatsteWijk = 0; speler.x = WX(0) + 12; speler.z = WZ(0) + 4; speler.h = Math.PI / 2; speler.v = speler.vx = speler.vz = 0; speler.y = 0;
+      laatsteWijk = 0; speler.x = REGELS.assen ? WX(0) + 12 : WX(4) + 12; speler.z = REGELS.assen ? WZ(0) + 4 : WZ(4) + 4; speler.h = Math.PI / 2; speler.v = speler.vx = speler.vz = 0; speler.y = 0;
       camera.position.set(speler.x - 12, 6, speler.z);
     }
     zetSchaal(); verversBakens(); naarVolgende();
