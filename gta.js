@@ -757,7 +757,7 @@ async function toetsNaarDocent() {
    EXPORT VOOR FORMS
    ============================================================= */
 function exportTekst() {
-  const regels = [`GTA Coördinatenjacht – ${MODULE}`, `Leerling: ${S.naam}`, `Klas: ${S.klas || "-"}`, `Niveau: ${S.niveau === "k" ? "1 Kader (1KB)" : "1 Basis (1BB)"}`,
+  const regels = [`GTW Coördinatenjacht (Grand Theft Wiskunde) – ${MODULE}`, `Leerling: ${S.naam}`, `Klas: ${S.klas || "-"}`, `Niveau: ${S.niveau === "k" ? "1 Kader (1KB)" : "1 Basis (1BB)"}`,
     `Code: ${S.code || "-"}`, `Datum: ${new Date().toLocaleString("nl-NL")}`, "",
     `Vragen gemaakt: ${vragenAantal()} van ${VRAGEN_DOEL} (${(S.vragen && S.vragen.inEens) || 0} in één keer goed)`,
     `Missies gehaald: ${opgelostAantal()} van 20${S.bonus ? ` · bonusmissies: ${MISSIES.filter(m => m.wijk === 5 && S.items[m.id] && S.items[m.id].opgelost).length}` : ""}`,
