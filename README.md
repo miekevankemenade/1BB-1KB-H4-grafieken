@@ -86,3 +86,6 @@ Bestanden: `gta.js` (missies, opslaan, toets), `gta-graf.js` (grafieken en vrage
 ## Update: school, burger, zwembad, fiets en meer voertuigen
 - 🏫 School (huiswerkclub en kantine), 🍔 Burger Baas met drive-thru, 🏊 binnenzwembad met glijbaan.
 - Nieuwe voertuigen: fiets, taxi, cabrio, ambulance, brandweerauto, vrachtwagen.
+
+## Update: huisdieren
+- 🐾 Dierenwinkel met hondenpark. Huisdier kopen (rekenvraag), vachtkleur kiezen, naam geven. Het dier volgt je te voet; de papegaai en mini-draak vliegen mee. Klasgenoten zien je huisdier (zonder de naam).
