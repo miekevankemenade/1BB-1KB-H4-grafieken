@@ -3636,6 +3636,7 @@ window.Stad = {
   piep(f, d, t, v, s) { Geluid.init(); Geluid.toon(f, d, t || "square", v || 0.15, s || 0); },
   klap(v, d, f) { Geluid.init(); Geluid.knal(v, d, f); },
   get verkeerPos() { return verkeer.map(c => ({ x: c.x, z: c.z })); },
+  zetBal(x, z) { if (bal) { bal.x = x; bal.z = z; bal.y = STOEP + BAL_R; bal.vx = bal.vz = bal.vy = 0; bal.reset = 0; } },
   zetPersoon(x, z, h) { if (persoon) { persoon.x = x; persoon.z = z; persoon.h = h || 0; persoon.y = null; persoon.vy = 0; } },
   zetSpeler(x, z, h) { speler.x = x; speler.z = z; speler.h = h || 0; speler.v = speler.vx = speler.vz = 0; },
   get plekTest() { return { mee: meeMet, cel: cel ? cel.tijd : null, gestolen: gestolenAuto, type: speler.type, teVoet, bal: bal ? { x: bal.x, z: bal.z, y: bal.y } : null, goals: stadGoals, apen: apen.stand, toren: apen.toren, lig: !!(persoon && persoon.lig), y: persoon ? persoon.y : null, x: persoon ? persoon.x : null, z: persoon ? persoon.z : null, autoX: speler.x, autoZ: speler.z }; },
